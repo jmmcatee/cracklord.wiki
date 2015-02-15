@@ -32,7 +32,7 @@ The following documentation exists to provide documentation for the RESTful API 
 
 # API Documentation
 ## Users / Credentials
-### Login
+### Login (#Login)
 __Function Name:__ /login  
 
 Allows the user to send a username and password and provides them with an authentication token to utilize for all further communications with the server.  
@@ -53,7 +53,7 @@ __Example Return__
         "token": "29edk1930d0129d910d91029d81"  
     }  
 
-### Logout
+### Logout (#Logout)
 __Function Name:__ /logout  
 
 This function allows a user to deactivate their token and log out from the system.  
