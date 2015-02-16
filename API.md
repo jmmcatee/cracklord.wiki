@@ -15,12 +15,12 @@ The following documentation exists to provide documentation for the RESTful API 
   * [Pause](#job-pause)
   * [Delete](#job-delete)
 * Resources
-  * List
-  * Pause All On Resource
-  * Shutdown
-  * Create
-  * Read
-  * Delete
+  * [List](#resource-list)
+  * [Create](#resource-create)
+  * [Read](#resource-read)
+  * [Pause](#resource-pause)
+  * [Shutdown](#resource-shutdown)
+  * [Delete](#resource-delete)
 
 ## Terminology
 - Queue Manager – The master controller / server for the entire environment.  Manages the queue and keeps everything running.
@@ -44,13 +44,16 @@ __Arguments:__
 + password: [string]  - The users passwords  
 
 __Return Value__  
-A JSON object with the username and Auth token to be given each time a AJAX call is made.  
-+ token: [string] Provided by server to authenticate all future system activities.   
++ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ message: [string] - A message based on the return code.
++ token: [string]  - Provided by server to authenticate all future system activities.   
 
 __Example Return__  
 
     {  
-        "token": "29edk1930d0129d910d91029d81"  
+        "status": 200,
+        "message": "Login successful",
+        "token": "29edk1930d0129d910d91029d81",
     }  
 
 ### Logout <a name="user-logout"></a>
@@ -65,11 +68,14 @@ __Arguments:__
 
 __Return Value__  
 
-None
++ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ message: [string] - A message based on the return code.
 
 __Example Return__  
 
     {  
+      "status": 200,
+      "message": "OK",
     }  
 
 
@@ -89,9 +95,11 @@ __Arguments:__
 
 __Return Value__  
 
++ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ message: [string] - A message based on the return code.
 The returned value is a JSON array for all of the jobs in the queue with each item containing the following:
 
-+ jobid: [int] – ID of the Job
++ jobid: [string] – ID of the Job
 + name: [string] – Name of the job
 + status: [string] - The status of the job (running, paused, stopped, none)
 + resourceid: [string]  –  Resource the job is running on
@@ -103,17 +111,21 @@ The returned value is a JSON array for all of the jobs in the queue with each it
 
 __Example Return__  
 
-    []{  
-      "jobid": "29d0109d2098d98109dk1lk35",
-      "name": "Crack for ABC",
-      "status": "running",
-      "resourceid": "3939d91jdk1d90alq291209dl21",
-      "owner": "lucas.morris",
-      "starttime": 1424041099,
-      "crackedhashes": 12,
-      "totalhashes": 211,
-      "percentage": 32,
-    }  
+    }
+      "status": 200,
+      "message": "OK",
+      "jobs": [] {   
+        "jobid": "29d0109d2098d98109dk1lk35",
+        "name": "Crack for ABC",
+        "status": "running",
+        "resourceid": "3939d91jdk1d90alq291209dl21",
+        "owner": "lucas.morris",
+        "starttime": 1424041099,
+        "crackedhashes": 12,
+        "totalhashes": 211,
+        "percentage": 32,
+      }  
+    }
 
 ### Form <a name="job-form"></a>
 __Function Name:__  /job/create/form
@@ -132,10 +144,12 @@ TODO
 __Example Return__  
 
     {  
+      "status": 200,
+      "message": "OK",
     }  
 
 ### Create <a name="job-create"></a>
-__Function Name:__   /job/list
+__Function Name:__   /job/create
 
 Create a Job to be added to the Queue.  Takes three static pieces of information, the user token, tool, and name.  The remaining item is a list of form information produced from the job/create/form function.
 
@@ -148,15 +162,19 @@ __Arguments:__
 
 __Return Value__  
 
-TODO
++ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ message: [string] - A message based on the return code.
++ jobid: [string] - The UUID of the job that was created.
 
 __Example Return__  
 
     {  
+      "status": 200,
+      "message": "OK",
       "jobid": "29d0109d2098d98109dk1lk35"
     }  
 
-### Read<a name="job-read"></a>
+### Read <a name="job-read"></a>
 __Function Name:__  /job/read 
 
 Get a detailed status on a specific job
@@ -164,19 +182,22 @@ Get a detailed status on a specific job
 __Methods Accepted:__ POST/GET  
 __Arguments:__  
 + token: [string] -  User authentication token. 
-+ jobid: [int] – ID of the Job
++ jobid: [string] – ID of the Job
 
 __Return Value__  
 
-TODO
++ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ message: [string] - A message based on the return code.
+TODO - should be ALL THE THINGS!
 
 __Example Return__  
 
     {  
+      "status": 200,
+      "message": "OK",
     }  
 
-
-### Reorder<a name="job-reorder"></a>
+### Reorder <a name="job-reorder"></a>
 __Function Name:__  /job/reorder 
 
 Take the listing of jobs within the queue and reorder the stack.
@@ -189,13 +210,15 @@ __Arguments:__
 
 __Return Value__  
 
-None
++ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ message: [string] - A message based on the return code.
 
 __Example Return__  
 
     {  
+      "status": 200,
+      "message": "OK",
     }  
-
 
 ### Pause <a name="job-pause"></a>
 __Function Name:__  /job/pause 
@@ -205,15 +228,18 @@ Pause a currently running job.
 __Methods Accepted:__ POST/GET  
 __Arguments:__  
 + token: [string] -  User authentication token. 
-+ jobid: [int] – ID of the Job
++ jobid: [string] – ID of the Job
 
 __Return Value__  
 
-None
++ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ message: [string] - A message based on the return code.
 
 __Example Return__  
 
     {  
+      "status": 200,
+      "message": "OK",
     }  
 
 
@@ -224,17 +250,177 @@ Delete a job from the queue.
 
 __Methods Accepted:__ POST/GET  
 __Arguments:__  
+
 + token: [string] -  User authentication token. 
-+ jobid: [int] – ID of the Job
++ jobid: [string] – ID of the Job
  
 __Return Value__  
 
-None
++ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ message: [string] - A message based on the return code.
 
 __Example Return__  
 
     {  
+      "status": 200,
+      "message": "OK",
     }  
 
 
 ## Resources
+
+### List <a name="resource-list"></a>
+
+__Function Name:__  /resource/list 
+
+Delete a job from the queue.
+
+__Methods Accepted:__ POST/GET  
+__Arguments:__  
+
++ token: [string] -  User authentication token. 
+ 
+__Return Value__  
+
++ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ message: [string] - A message based on the return code.
++ resources: [array] - An array of resources that includes the following information:
+  + resourceid: [string] - String ID of the resource
+  + status: [string] - Current status of the resource (enabled, disabled, shutdown, etc.)
+  + tools: [array] - An array of strings with the name of each tool on this resource
+
+__Example Return__  
+
+    {  
+      "status": 200,
+      "message": "OK",
+      "resources": [] {
+        "resourceid": "2390309g1kdlk12109ge1209u13",
+        "status": "running",
+        "tools": [
+          "Hashcat - Dictionary", 
+          "Hashcat - Brute Force",
+          "John the Ripper - Brute",
+        ],
+      }
+    }  
+
+### Create <a name="resource-create"></a>
+__Function Name:__  /resource/create 
+
+Connect a resource to the queue for use.  This works by providing the IP address of the resource that we should connect to, at which point the queue will then connect to the resource and add it to the queue. 
+
+__Methods Accepted:__ POST/GET  
+__Arguments:__  
+
++ token: [string] -  User authentication token. 
++ key: [string] - Connection key configured on the resource.  Note: This is only used during intitial connection, not to secure the ongoing connection.
+
+__Return Value__  
+
++ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ message: [string] - A message based on the return code.
+
+__Example Return__  
+
+    {  
+      "status": 200,
+      "message": "OK",
+    }  
+
+
+### Read <a name="resource-read"></a>
+__Function Name:__  /resource/read 
+
+Get all information about a resource.
+
+__Methods Accepted:__ POST/GET  
+__Arguments:__  
+
++ token: [string] -  User authentication token. 
++ resourceid: [string] – ID of the Job
+ 
+__Return Value__  
+
++ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ message: [string] - A message based on the return code.
+
+
+__Example Return__  
+
+    {  
+      "status": 200,
+      "message": "OK",
+    }  
+
+### Pause <a name="resource-pause"></a>
+__Function Name:__  /resource/pause 
+
+Pause all jobs on the resource
+
+__Methods Accepted:__ POST/GET  
+__Arguments:__  
+
++ token: [string] -  User authentication token. 
++ resourceid: [string] – ID of the Job
+ 
+__Return Value__  
+
++ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ message: [string] - A message based on the return code.
+
+__Example Return__  
+
+    {  
+      "status": 200,
+      "message": "OK",
+    }  
+
+
+### Shutdown <a name="resource-shutdown"></a>
+__Function Name:__  /resource/shutdown 
+
+Shutdown a resource, which will result in any jobs running on that resource being stopped.  The resource will remain configured.
+
+__Methods Accepted:__ POST/GET  
+__Arguments:__  
+
++ token: [string] -  User authentication token. 
++ resourceid: [string] – ID of the Job
+ 
+__Return Value__  
+
++ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ message: [string] - A message based on the return code.
+
+__Example Return__  
+
+    {  
+      "status": 200,
+      "message": "OK",
+    }  
+
+### Delete <a name="resource-delete"></a>
+__Function Name:__  /resource/delete 
+
+Completely delete a resource from our system, stopping all jobs, deleting all data, and removing everything associated with it.
+
+__Methods Accepted:__ POST/GET  
+__Arguments:__  
+
++ token: [string] -  User authentication token. 
++ resourceid: [string] – ID of the Job
+ 
+__Return Value__  
+
++ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ message: [string] - A message based on the return code.
+
+__Example Return__  
+
+    {  
+      "status": 200,
+      "message": "OK",
+    }  
+
+
