@@ -3,24 +3,24 @@
 The following documentation exists to provide documentation for the RESTful API used to communicate with the queue.  The API is divided into the following key areas: 
 
 * Users / Credentials
-  * [Login](#user-login)
-  * [Logout](#user-logout)
+  * [Login](#user-login) - /login
+  * [Logout](#user-logout) - /logout
 * Tools
 * Jobs
-  * [List](#job-list)
-  * [Form](#job-form)
-  * [Create](#job-create)
-  * [Read](#job-read)
-  * [Reorder](#job-reorder)
-  * [Pause](#job-pause)
-  * [Delete](#job-delete)
+  * [List](#job-list) - /job/list
+  * [Form](#job-form) - /job/create/form
+  * [Create](#job-create) - /job/create
+  * [Read](#job-read) - /job/read
+  * [Reorder](#job-reorder) - /job/reorder
+  * [Pause](#job-pause) - /job/pause
+  * [Delete](#job-delete) - /job/delete
 * Resources
-  * [List](#resource-list)
-  * [Create](#resource-create)
-  * [Read](#resource-read)
-  * [Pause](#resource-pause)
-  * [Shutdown](#resource-shutdown)
-  * [Delete](#resource-delete)
+  * [List](#resource-list) - /resource/list
+  * [Create](#resource-create) - /resource/create
+  * [Read](#resource-read) - /resource/read
+  * [Pause](#resource-pause) - /resource/pause
+  * [Shutdown](#resource-shutdown) - /resource/shutdown
+  * [Delete](#resource-delete) - /resource/delete
 
 ## Terminology
 - Queue Manager – The master controller / server for the entire environment.  Manages the queue and keeps everything running.
