@@ -45,7 +45,7 @@ Allows the user to send a username and password and provides them with an authen
 __Methods Accepted:__ POST
 
 __Arguments:__  
-+ username: [string]  - The username of the system  
++ username: [string]  - A username configured in the system
 + password: [string]  - The user's password  
 
 __Return Value__  
@@ -405,7 +405,7 @@ __Example Return__
 
 __Resource Name:__  /resource/list 
 
-Delete a job from the queue.
+List all resources currently configured within the Queue
 
 __Methods Accepted:__ GET  
 __Arguments:__  
@@ -593,7 +593,7 @@ __Resource Name:__  /resource/shutdown
 
 Shutdown a resource, which will result in any jobs running on that resource being stopped.  The resource will remain configured.
 
-__Methods Accepted:__ POST
+__Methods Accepted:__ POST  
 __Arguments:__  
 
 + token: [string] -  User authentication token. 
