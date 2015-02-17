@@ -291,7 +291,7 @@ __Resource Name:__  /job/reorder
 
 Take the listing of jobs within the queue and reorder the stack.
 
-__Methods Accepted:__ POST
+__Methods Accepted:__ POST  
 __Arguments:__  
 
 + token: [string] -  User authentication token. 
@@ -492,7 +492,7 @@ __Resource Name:__  /resource/read
 
 Get all information about a resource.
 
-__Methods Accepted:__ POST
+__Methods Accepted:__ POST  
 __Arguments:__  
 
 + token: [string] -  User authentication token. 
