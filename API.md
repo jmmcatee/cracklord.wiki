@@ -32,7 +32,7 @@ The following documentation exists to provide documentation for the RESTful API 
 ## Notes
 The API is hosted on the Queue at https://<HOST>/api and must be accessed over HTTPS.  As noted below, all requests must be authenticated utilizing the token provided through the login resource as described below.  In the case of GET requests, parameters will be expected within the query string.  In the case of POST requests, properties should be submitted as a JSON hash (don't forget to set Content-Type: application/json)! 
 
-For all requests, a response code and message is provided whether it is successful or failed.  For additional information, see [[API-Status-Codes]] on the specific codes returned.  
+For all requests, a response code and message is provided whether it is successful or failed.  For additional information, see [../wiki/API-Status-Codes] on the specific codes returned.  
 
 # API Documentation
 ## Users / Credentials
@@ -98,10 +98,10 @@ GET /api/logout?token=3kd91209dlkjdflkj1209u
 __Example Return__  
 
 ```javascript
-    {  
-      "status": 200,
-      "message": "OK",
-    }  
+{  
+  "status": 200,
+  "message": "OK",
+}  
 ```
 
 ## Tools 
@@ -130,14 +130,14 @@ GET /api/tool/list?token=2lkj1325098ek12lg98231
 __Example Return__  
 
 ```javascript
-    }
-      "status": 200,
-      "message": "OK",
-      "tools": [ 
-        "Hashcat - Dictionary",
-        "John - Brute",
-      ]
-    }
+}
+  "status": 200,
+  "message": "OK",
+  "tools": [ 
+    "Hashcat - Dictionary",
+    "John - Brute",
+  ]
+}
 ```
 
 ## Job
@@ -176,23 +176,23 @@ GET /api/job/list?token=2lkj1325098ek12lg98231
 __Example Return__  
 
 ```javascript
-    }
-      "status": 200,
-      "message": "OK",
-      "jobs": [ 
-        {   
-          "jobid": "29d0109d2098d98109dk1lk35",
-          "name": "Crack for ABC",
-          "status": "running",
-          "resourceid": "3939d91jdk1d90alq291209dl21",
-          "owner": "lucas.morris",
-          "starttime": 1424041099,
-          "crackedhashes": 12,
-          "totalhashes": 211,
-          "percentage": 32,
-        }  
-      ]
-    }
+}
+  "status": 200,
+  "message": "OK",
+  "jobs": [ 
+    {   
+      "jobid": "29d0109d2098d98109dk1lk35",
+      "name": "Crack for ABC",
+      "status": "running",
+      "resourceid": "3939d91jdk1d90alq291209dl21",
+      "owner": "lucas.morris",
+      "starttime": 1424041099,
+      "crackedhashes": 12,
+      "totalhashes": 211,
+      "percentage": 32,
+    }  
+  ]
+}
 ```
 
 ### Form <a name="job-form"></a>
@@ -217,10 +217,10 @@ __Example Request__
 __Example Return__  
 
 ```javascript
-    {  
-      "status": 200,
-      "message": "OK",
-    }  
+{  
+  "status": 200,
+  "message": "OK",
+}  
 ```
 
 ### Create <a name="job-create"></a>
@@ -249,11 +249,11 @@ __Example Request__
 __Example Return__  
 
 ```javascript
-    {  
-      "status": 200,
-      "message": "OK",
-      "jobid": "29d0109d2098d98109dk1lk35"
-    }  
+{  
+  "status": 200,
+  "message": "OK",
+  "jobid": "29d0109d2098d98109dk1lk35"
+}  
 ```
 
 ### Read <a name="job-read"></a>
@@ -280,10 +280,10 @@ __Example Request__
 __Example Return__  
 
 ```javascript
-    {  
-      "status": 200,
-      "message": "OK",
-    }  
+{  
+  "status": 200,
+  "message": "OK",
+}  
 ```
 
 ### Reorder <a name="job-reorder"></a>
@@ -321,10 +321,10 @@ POST /api/job/reorder
 __Example Return__  
 
 ```javascript
-    {  
-      "status": 200,
-      "message": "OK",
-    }  
+{  
+  "status": 200,
+  "message": "OK",
+}  
 ```
 
 ### Pause <a name="job-pause"></a>
@@ -356,10 +356,10 @@ POST /api/job/pause
 __Example Return__  
 
 ```javascript
-    {  
-      "status": 200,
-      "message": "OK",
-    }  
+{  
+  "status": 200,
+  "message": "OK",
+}  
 ```
 
 ### Delete<a name="job-delete"></a>
@@ -393,10 +393,10 @@ POST /api/job/delete
 __Example Return__  
 
 ```javascript
-    {  
-      "status": 200,
-      "message": "OK",
-    }  
+{  
+  "status": 200,
+  "message": "OK",
+}  
 ```
 
 ## Resources
@@ -431,22 +431,22 @@ GET /resource/list?token=ld91209ugfelk212lkj2
 __Example Return__  
 
 ```javascript
-    {  
-      "status": 200,
-      "message": "OK",
-      "resources": 
-      [
-       {
-         "resourceid": "2390309g1kdlk12109ge1209u13",
-         "status": "running",
-         "tools": [
-           "Hashcat - Dictionary", 
-           "Hashcat - Brute Force",
-           "John the Ripper - Brute",
-         ],
-       }
-      ]
-    }  
+{  
+  "status": 200,
+  "message": "OK",
+  "resources": 
+  [
+   {
+     "resourceid": "2390309g1kdlk12109ge1209u13",
+     "status": "running",
+     "tools": [
+       "Hashcat - Dictionary", 
+       "Hashcat - Brute Force",
+       "John the Ripper - Brute",
+     ],
+   }
+  ]
+}  
 ```
 
 ### Create <a name="resource-create"></a>
@@ -481,10 +481,10 @@ POST /api/resource/create
 __Example Return__  
 
 ```javascript
-    {  
-      "status": 200,
-      "message": "OK",
-    }  
+{  
+  "status": 200,
+  "message": "OK",
+}  
 ```
 
 ### Read <a name="resource-read"></a>
@@ -517,38 +517,38 @@ POST /api/resource/read
 __Example Return__  
 
 ```javascript
-    {  
-      "status": 200,
-      "message": "OK",
-      "hardware": [
-        "gpu": [
-          {
-            "timestamp": "1424133520",
-            "usage": "0.2"
-          },
-          {
-            "timestamp": "1424144520",
-            "usage": "0.3"
-          },
-        ],
-        "cpu": [
-          {
-            "timestamp": "1424133520",
-            "usage": "0.9"
-          },
-          {
-            "timestamp": "1424144520",
-            "usage": "0.72"
-          },
-        ],
-      ],
-      "tools": [
-        "Hashcat - Brute",
-        "Hashcat - Dictionary",
-        "John - Brute",
-      ]
-      "status": "running",
-    }  
+{  
+  "status": 200,
+  "message": "OK",
+  "hardware": [
+    "gpu": [
+      {
+        "timestamp": "1424133520",
+        "usage": "0.2"
+      },
+      {
+        "timestamp": "1424144520",
+        "usage": "0.3"
+      },
+    ],
+    "cpu": [
+      {
+        "timestamp": "1424133520",
+        "usage": "0.9"
+      },
+      {
+        "timestamp": "1424144520",
+        "usage": "0.72"
+      },
+    ],
+  ],
+  "tools": [
+    "Hashcat - Brute",
+    "Hashcat - Dictionary",
+    "John - Brute",
+  ]
+  "status": "running",
+}  
 ```
 
 ### Pause <a name="resource-pause"></a>
@@ -582,10 +582,10 @@ POST /api/resource/pause
 __Example Return__  
 
 ```javascript
-    {  
-      "status": 200,
-      "message": "OK",
-    }  
+{  
+  "status": 200,
+  "message": "OK",
+}  
 ```
 
 ### Shutdown <a name="resource-shutdown"></a>
@@ -618,10 +618,10 @@ POST /api/resource/shutdown
 __Example Return__  
 
 ```javascript
-    {  
-      "status": 200,
-      "message": "OK",
-    }  
+{  
+  "status": 200,
+  "message": "OK",
+}  
 ```
 
 ### Delete <a name="resource-delete"></a>
@@ -655,9 +655,9 @@ POST /api/resource/delete
 __Example Return__  
 
 ```javascript
-    {  
-      "status": 200,
-      "message": "OK",
-    }  
+{  
+  "status": 200,
+  "message": "OK",
+}  
 ```
 
