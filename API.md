@@ -6,6 +6,7 @@ The following documentation exists to provide documentation for the RESTful API 
   * [Login](#user-login)
   * [Logout](#user-logout)
 * Tools
+  * [List](#tool-list)
 * Jobs
   * [List](#job-list)
   * [Form](#job-form)
@@ -31,7 +32,7 @@ The following documentation exists to provide documentation for the RESTful API 
 ## Notes
 The API is hosted on the Queue at https://<HOST>/api and must be accessed over HTTPS.  As noted below, all requests must be authenticated utilizing the token provided through the login resource as described below.  In the case of GET requests, parameters will be expected within the query string.  In the case of POST requests, properties should be submitted as a JSON hash (don't forget to set Content-Type: application/json)! 
 
-For all requests, a response code and message is provided whether it is successful or failed.  For additional information, see [../wiki/API-Status-Codes] on the specific codes returned.  
+For all requests, a response code and message is provided whether it is successful or failed.  For additional information, see [[API-Status-Codes]] on the specific codes returned.  
 
 # API Documentation
 ## Users / Credentials
@@ -45,10 +46,10 @@ __Methods Accepted:__ POST
 
 __Arguments:__  
 + username: [string]  - The username of the system  
-+ password: [string]  - The users passwords  
++ password: [string]  - The user's password  
 
 __Return Value__  
-+ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ status: [int] - The return code for our function, see [[API-Status-Codes]].
 + message: [string] - A message based on the return code.
 + token: [string]  - Provided by server to authenticate all future system activities.   
 
@@ -85,7 +86,7 @@ __Arguments:__
 
 __Return Value__  
 
-+ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ status: [int] - The return code for our function, see [[API-Status-Codes]].
 + message: [string] - A message based on the return code.
 
 __Example Request__
@@ -104,6 +105,40 @@ __Example Return__
 ```
 
 ## Tools 
+### List <a name="tool-list"></a>
+__Resource Name:__   /tool/list
+
+This will return a list of all tools configured within the system that could be used.
+
+__Methods Accepted:__ GET  
+__Arguments:__  
+
++ token: [string] -  User authentication token. 
+
+__Return Value__  
+
++ status: [int] - The return code for our function, see [[API-Status-Codes]].
++ message: [string] - A message based on the return code.
++ tools: [array] - The returned value is a JSON array of the names of all available tools.
+
+__Example Request__
+
+```javascript
+GET /api/tool/list?token=2lkj1325098ek12lg98231
+```
+
+__Example Return__  
+
+```javascript
+    }
+      "status": 200,
+      "message": "OK",
+      "tools": [ 
+        "Hashcat - Dictionary",
+        "John - Brute",
+      ]
+    }
+```
 
 ## Job
 
@@ -119,19 +154,18 @@ __Arguments:__
 
 __Return Value__  
 
-+ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ status: [int] - The return code for our function, see [[API-Status-Codes]].
 + message: [string] - A message based on the return code.
-The returned value is a JSON array for all of the jobs in the queue with each item containing the following:
-
-+ jobid: [string] – ID of the Job
-+ name: [string] – Name of the job
-+ status: [string] - The status of the job (running, paused, stopped, none)
-+ resourceid: [string]  –  Resource the job is running on
-+ owner: [string] - The username of the creator of the job
-+ starttime: [timestamp] – UNIX Timestamp for the start time of the Job
-+ crackedhashes: [int] – Number of hashes that have been cracked. 
-+ totalhashes: [int] - Number of hashes that were submitted
-+ percentage: [int] – Percentage of job completion
++ jobs: [array] - The returned value is a JSON array for all of the jobs in the queue with each item containing the following:
+  + jobid: [string] – ID of the Job
+  + name: [string] – Name of the job
+  + status: [string] - The status of the job (running, paused, stopped, none)
+  + resourceid: [string]  –  Resource the job is running on
+  + owner: [string] - The username of the creator of the job
+  + starttime: [timestamp] – UNIX Timestamp for the start time of the Job
+  + crackedhashes: [int] – Number of hashes that have been cracked. 
+  + totalhashes: [int] - Number of hashes that were submitted
+  + percentage: [int] – Percentage of job completion
 
 __Example Request__
 
@@ -145,17 +179,19 @@ __Example Return__
     }
       "status": 200,
       "message": "OK",
-      "jobs": [] {   
-        "jobid": "29d0109d2098d98109dk1lk35",
-        "name": "Crack for ABC",
-        "status": "running",
-        "resourceid": "3939d91jdk1d90alq291209dl21",
-        "owner": "lucas.morris",
-        "starttime": 1424041099,
-        "crackedhashes": 12,
-        "totalhashes": 211,
-        "percentage": 32,
-      }  
+      "jobs": [ 
+        {   
+          "jobid": "29d0109d2098d98109dk1lk35",
+          "name": "Crack for ABC",
+          "status": "running",
+          "resourceid": "3939d91jdk1d90alq291209dl21",
+          "owner": "lucas.morris",
+          "starttime": 1424041099,
+          "crackedhashes": 12,
+          "totalhashes": 211,
+          "percentage": 32,
+        }  
+      ]
     }
 ```
 
@@ -164,7 +200,7 @@ __Resource Name:__  /job/create/form
 
 TODO
 
-__Methods Accepted:__ POST/GET  
+__Methods Accepted:__ POST  
 __Arguments:__  
 
 TODO 
@@ -192,7 +228,7 @@ __Resource Name:__   /job/create
 
 Create a Job to be added to the Queue.  Takes three static pieces of information, the user token, tool, and name.  The remaining item is a list of form information produced from the job/create/form function.
 
-__Methods Accepted:__ POST/GET  
+__Methods Accepted:__ POST  
 __Arguments:__  
 + token: [string] -  User authentication token. 
 + toolid: [string] - ID of the tool to be used
@@ -201,7 +237,7 @@ __Arguments:__
 
 __Return Value__  
 
-+ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ status: [int] - The return code for our function, see [[API-Status-Codes]].
 + message: [string] - A message based on the return code.
 + jobid: [string] - The UUID of the job that was created.
 
@@ -225,14 +261,14 @@ __Resource Name:__  /job/read
 
 Get a detailed status on a specific job
 
-__Methods Accepted:__ POST/GET  
+__Methods Accepted:__ POST  
 __Arguments:__  
 + token: [string] -  User authentication token. 
 + jobid: [string] – ID of the Job
 
 __Return Value__  
 
-+ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ status: [int] - The return code for our function, see [[API-Status-Codes]].
 + message: [string] - A message based on the return code.
 TODO - should be ALL THE THINGS!
 
@@ -263,7 +299,7 @@ __Arguments:__
 
 __Return Value__  
 
-+ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ status: [int] - The return code for our function, see [[API-Status-Codes]].
 + message: [string] - A message based on the return code.
 
 __Example Request__
@@ -296,14 +332,14 @@ __Resource Name:__  /job/pause
 
 Pause a currently running job.
 
-__Methods Accepted:__ POST/GET  
+__Methods Accepted:__ POST  
 __Arguments:__  
 + token: [string] -  User authentication token. 
 + jobid: [string] – ID of the Job
 
 __Return Value__  
 
-+ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ status: [int] - The return code for our function, see [[API-Status-Codes]].
 + message: [string] - A message based on the return code.
 
 __Example Request__
@@ -339,7 +375,7 @@ __Arguments:__
  
 __Return Value__  
 
-+ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ status: [int] - The return code for our function, see [[API-Status-Codes]].
 + message: [string] - A message based on the return code.
 
 __Example Request__
@@ -378,7 +414,7 @@ __Arguments:__
  
 __Return Value__  
 
-+ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ status: [int] - The return code for our function, see [[API-Status-Codes]].
 + message: [string] - A message based on the return code.
 + resources: [array] - An array of resources that includes the following information:
   + resourceid: [string] - String ID of the resource
@@ -418,7 +454,7 @@ __Resource Name:__  /resource/create
 
 Connect a resource to the queue for use.  This works by providing the IP address of the resource that we should connect to, at which point the queue will then connect to the resource and add it to the queue. 
 
-__Methods Accepted:__ POST/GET  
+__Methods Accepted:__ POST  
 __Arguments:__  
 
 + token: [string] -  User authentication token. 
@@ -427,7 +463,7 @@ __Arguments:__
 
 __Return Value__  
 
-+ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ status: [int] - The return code for our function, see [[API-Status-Codes]].
 + message: [string] - A message based on the return code.
 
 __Example Request__
@@ -464,7 +500,7 @@ __Arguments:__
  
 __Return Value__  
 
-+ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ status: [int] - The return code for our function, see [[API-Status-Codes]].
 + message: [string] - A message based on the return code.
 
 __Example Request__
@@ -528,7 +564,7 @@ __Arguments:__
  
 __Return Value__  
 
-+ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ status: [int] - The return code for our function, see [[API-Status-Codes]].
 + message: [string] - A message based on the return code.
 
 __Example Request__
@@ -565,7 +601,7 @@ __Arguments:__
  
 __Return Value__  
 
-+ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ status: [int] - The return code for our function, see [[API-Status-Codes]].
 + message: [string] - A message based on the return code.
 
 __Example Request__
@@ -601,7 +637,7 @@ __Arguments:__
  
 __Return Value__  
 
-+ status: [int] - The return code for our function, see https://github.com/jmmcatee/cracklord/wiki/API-Status-Codes.
++ status: [int] - The return code for our function, see [[API-Status-Codes]].
 + message: [string] - A message based on the return code.
 
 __Example Request__
