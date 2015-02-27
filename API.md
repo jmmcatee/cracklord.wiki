@@ -7,21 +7,21 @@ The following documentation exists to provide documentation for the RESTful API 
   * [Logout](#user-logout)
 * Tools
   * [List](#tool-list)
+  * [Read](#tool-read)
 * Jobs
   * [List](#job-list)
-  * [Form](#job-form)
   * [Create](#job-create)
   * [Read](#job-read)
-  * [Reorder](#job-reorder)
-  * [Pause](#job-pause)
+  * [Update](#job-update)
   * [Delete](#job-delete)
 * Resources
   * [List](#resource-list)
   * [Create](#resource-create)
   * [Read](#resource-read)
-  * [Pause](#resource-pause)
-  * [Shutdown](#resource-shutdown)
+  * [Update](#resource-update)
   * [Delete](#resource-delete)
+* Queue
+  * [Update](#queue-update)
 
 ## Terminology
 - Resource – Individual servers / systems running that control tools and resources for the Queue Manager. 
@@ -106,11 +106,10 @@ __Example Return__
 
 ## Tools 
 ### List <a name="tool-list"></a>
-__Resource Name:__   /tool/list
+__Resource Name:__ GET /tools/
 
 This will return a list of all tools configured within the system that could be used.
 
-__Methods Accepted:__ GET  
 __Arguments:__  
 
 + token: [string] -  User authentication token. 
@@ -124,7 +123,7 @@ __Return Value__
 __Example Request__
 
 ```javascript
-GET /api/tool/list?token=2lkj1325098ek12lg98231
+GET /api/tools?token=2lkj1325098ek12lg98231
 ```
 
 __Example Return__  
@@ -133,21 +132,126 @@ __Example Return__
 }
   "status": 200,
   "message": "OK",
-  "tools": [ 
-    "Hashcat - Dictionary",
-    "John - Brute",
+  "tools": {
+    "63ee8045-966f-449e-9839-58e7e0586f3c": {
+      "name": "Hashcat",
+      "version": "1.3.3", 
+    }
+    "8d660ce9-f15d-40a3-a997-a4e8867cb802": {
+      "name": "John the Ripper",
+      "version": "1.7.9", 
+    }
+    "8d660ce9-f15d-328b-a997-39dl10d012ld": {
+      "name": "John the Ripper",
+      "version": "1.8.0", 
+    }
+  }
+}
+```
+
+### Read <a name="tool-list"></a>
+__Resource Name:__ GET /tools/:id
+
+This will read the information about an individual tool, primarily the form that will be used to create a job using the tool.
+
+__Arguments:__  
+
++ token: [string] -  User authentication token. 
++ toolname: [string] - Name of the relevant tool.
+
+__Return Value__  
+
++ status: [int] - The return code for our function, see [[API-Status-Codes]].
++ message: [string] - A message based on the return code.
++ resources: [array] - Array of strings containing the IDs of resources where this tool is configured.
++ form [array] - An associative array of data used to create the form for the tool.  See http://textalk.github.io/angular-schema-form/ for additional information on schema.
++ schema [array] - An associative array of the schema information that will be used to validate the form.  Validation also occurs on the server side, but should be included on the user side.  See http://textalk.github.io/angular-schema-form/ for additional information.
+
+
+__Example Request__
+
+```javascript
+GET /api/tools/63ee8045-966f-449e-9839-58e7e0586f3c?token=2lkj1325098ek12lg98231
+```
+
+__Example Return__  
+
+```javascript
+}
+  "status": 200,
+  "message": "OK",
+  "name": "John the Ripper",
+  "version": "1.8.0",
+  "resources": [ 
+    "1116814b-7c59-4b5d-87b6-fabaa5f594d1",
+    "202fa763-ab6d-4cad-b29d-5fa108766760"
+  ],
+  "form": [
+    "name",
+    "algorithm",
+    "dictionary",
+    "rules",
+    {
+      "key": "hashes",
+      "type": "textarea",
+      "placeholder": "Hashes go here!"
+    }
   ]
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string"
+      },
+      "algorithm": {
+        "title": "Algorithm",
+        "type": "string",
+        "enum": [
+          "NTLM",
+          "NTLMv2",
+          "ms-cache",
+          "ms-cache v2",
+          "SQL 2005",
+          "SQL 2008",
+          "MD5"
+        ]
+      },
+      "dictionary": {
+        "title": "Dictionary",
+        "type": "string",
+        "enum": [
+          "crackstation",
+          "crackstation-human-only",
+          "m3g9tr0n",
+          "words-english"
+        ]
+      },
+      "rules": {
+        "title": "Rule File",
+        "type": "string",
+        "enum": [
+          "d3ad0ne",
+          "t0xic"
+        ]
+      },
+      "hashes": {
+        "title": "Hashes", 
+        "type": "string",
+        "description": "Note: Use the file format as required by hashcat"
+      }
+    }
+  }
 }
 ```
 
 ## Job
 
 ### List <a name="job-list"></a>
-__Resource Name:__   /job/list
+__Resource Name:__  GET /jobs
 
 This will return a list of all jobs in the queue with some basic statistics about each job.
 
-__Methods Accepted:__ GET  
 __Arguments:__  
 
 + token: [string] -  User authentication token. 
@@ -163,14 +267,14 @@ __Return Value__
   + resourceid: [string]  –  Resource the job is running on
   + owner: [string] - The username of the creator of the job
   + starttime: [timestamp] – UNIX Timestamp for the start time of the Job
-  + crackedhashes: [int] – Number of hashes that have been cracked. 
-  + totalhashes: [int] - Number of hashes that were submitted
-  + percentage: [int] – Percentage of job completion
+  + cracked: [int] – Number of hashes that have been cracked. 
+  + total: [int] - Number of hashes that were submitted
+  + progress: [int] – Percentage of job completion
 
 __Example Request__
 
 ```javascript
-GET /api/job/list?token=2lkj1325098ek12lg98231
+GET /api/jobs?token=2lkj1325098ek12lg98231
 ```
 
 __Example Return__  
@@ -180,55 +284,17 @@ __Example Return__
   "status": 200,
   "message": "OK",
   "jobs": [ 
-    {   
-      "jobid": "29d0109d2098d98109dk1lk35",
-      "name": "Crack for ABC",
-      "status": "running",
-      "resourceid": "3939d91jdk1d90alq291209dl21",
-      "owner": "lucas.morris",
-      "starttime": 1424041099,
-      "crackedhashes": 12,
-      "totalhashes": 211,
-      "percentage": 32,
-    }  
+    {"jobid":"72fd24ca-e529-4b38-b70d-2ad566de7e49","name":"The Cheerful Shark Logistics Company","status":"running","resourceid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1","owner":"emperorcow","starttime":1423978660,"crackedhashes":5,"totalhashes":800,"percentage":0.68},
+    {"jobid":"786c4f68-1b7f-46e0-b5bd-75090d78b25c","name":"The Deep Lime Builders Company","status":"paused","resourceid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1","owner":"emperorcow","starttime":1423739455,"crackedhashes":102,"totalhashes":539,"percentage":0.17},
   ]
 }
 ```
 
-### Form <a name="job-form"></a>
-__Resource Name:__  /job/create/form
-
-TODO
-
-__Methods Accepted:__ POST  
-__Arguments:__  
-
-TODO 
-
-__Return Value__  
-
-TODO
-
-__Example Request__
-
-```javascript
-```
-
-__Example Return__  
-
-```javascript
-{  
-  "status": 200,
-  "message": "OK",
-}  
-```
-
 ### Create <a name="job-create"></a>
-__Resource Name:__   /job/create
+__Resource Name:__  POST /jobs/
 
 Create a Job to be added to the Queue.  Takes three static pieces of information, the user token, tool, and name.  The remaining item is a list of form information produced from the job/create/form function.
 
-__Methods Accepted:__ POST  
 __Arguments:__  
 + token: [string] -  User authentication token. 
 + toolid: [string] - ID of the tool to be used
@@ -244,77 +310,18 @@ __Return Value__
 __Example Request__
 
 ```javascript
-```
-
-__Example Return__  
-
-```javascript
-{  
-  "status": 200,
-  "message": "OK",
-  "jobid": "29d0109d2098d98109dk1lk35"
-}  
-```
-
-### Read <a name="job-read"></a>
-__Resource Name:__  /job/read 
-
-Get a detailed status on a specific job
-
-__Methods Accepted:__ POST  
-__Arguments:__  
-+ token: [string] -  User authentication token. 
-+ jobid: [string] – ID of the Job
-
-__Return Value__  
-
-+ status: [int] - The return code for our function, see [[API-Status-Codes]].
-+ message: [string] - A message based on the return code.
-TODO - should be ALL THE THINGS!
-
-__Example Request__
-
-```javascript
-```
-
-__Example Return__  
-
-```javascript
-{  
-  "status": 200,
-  "message": "OK",
-}  
-```
-
-### Reorder <a name="job-reorder"></a>
-__Resource Name:__  /job/reorder 
-
-Take the listing of jobs within the queue and reorder the stack.
-
-__Methods Accepted:__ POST  
-__Arguments:__  
-
-+ token: [string] -  User authentication token. 
-+ joborder: [array] - An array, in order, of job IDs based on their priority in the queue.
-
-__Return Value__  
-
-+ status: [int] - The return code for our function, see [[API-Status-Codes]].
-+ message: [string] - A message based on the return code.
-
-__Example Request__
-
-```javascript
-POST /api/job/reorder
+POST /jobs
 
 {
   "token": "2ldljk120o89fgh31wlk12",
-  "joborder": [
-    "3kewlk31lkt3j13tklj13",
-    "dklj2109ut319u21rlk21",
-    "209cld1290dfglk2129d9",
-    "z0312lkj2kmj12125bew3",
-  ]
+  "tooldid": "63ee8045-966f-449e-9839-58e7e0586f3c", 
+  "name": "Example Bank",
+  "params": {
+    "rules": "d3ad0ne",
+    "dictionary": "m3g9tr0n",
+    "algorithm": "NTLMv2",
+    "hashes": "Administrator:500:6A98EB0FB88A449CBE6FABFD825BCA61:D144986C6122B1B1654BA39932465528:::\nGuest:501:A0E150C75A17008EAAD3B435B51404EE:3D2B4DFAC512B7EF6188248B8E113CB9:::\nfakeuser:1000:24500AFA4E78B1C1944E2DF489A880E4:F47E4045A58ECEBD1F544168E050B1A9:::"
+  }
 }
 ```
 
@@ -324,18 +331,77 @@ __Example Return__
 {  
   "status": 200,
   "message": "OK",
+  "jobid": "628c1286-05b5-4643-b9d2-07d53fc0f36e"
 }  
 ```
 
-### Pause <a name="job-pause"></a>
-__Resource Name:__  /job/pause 
+### Read <a name="job-read"></a>
+__Resource Name:__  GET /jobs/:id
 
-Pause a currently running job.
+Get a detailed status on a specific job
 
-__Methods Accepted:__ POST  
 __Arguments:__  
 + token: [string] -  User authentication token. 
 + jobid: [string] – ID of the Job
+
+__Return Value__  
+
++ status: [int] - The return code for our function, see [[API-Status-Codes]].
++ message: [string] - A message based on the return code.
++ jobid: [string] - The UUID of the job.
++ name: [string] - Name of the selected job.
++ status: [string] - Status of the job.  Will be one of completed, running, paused, stopped, or queued
++ resourceid: [string] - The UUID of the resource the job is running on.
++ owner: [string] - Username of the person who started this job.
++ starttime: [timestamp] - Timestamp of when this job was startedj
++ cracked: [int] - How many tasks or hashes have we completed/cracked
++ total: [int] - Total number of tasks or hashes that were originally submitted.
++ progress: [int] - A number from 0 to 1 representing how far the job has completed.
++ performance: [array] - An array of key value pairs, with the key as the timestamp of the data and the value being a piece of data showing over time performance of the tool
++ performancetitle: [string] - The title to show above the graph of performance.
++ output: [array] - An array of key/value pairs for output from the tool.  Will be different for each tool.
+
+__Example Request__
+
+```javascript
+GET /api/jobs/eeeb309a-00db-40a2-966e-504c39f853eb?token=2lkj1325098ek12lg98231
+```
+
+__Example Return__  
+
+```javascript
+{  
+  "status": 200,
+  "message": "OK",
+  "jobid":"72fd24ca-e529-4b38-b70d-2ad566de7e49",
+  "name":"The Cheerful Shark Logistics Company",
+  "status":"running",
+  "resourceid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1",
+  "owner":"emperorcow",
+  "starttime":1423978660,
+  "cracked":5,
+  "total":800,
+  "progress":0.68,
+  "performance": {
+    "1424133520": "1000000000"
+    "1424133520": "12092152912"
+  },
+  "performancetitle": "Hashes Per Second",
+  "output": [
+    //***TODO*** CREATE EXAMPLE
+  ]
+}  
+```
+
+### Update <a name="job-update"></a>
+__Resource Name:__  PUT /jobs/:id 
+
+Update the status of a job, pausing, resuming, or shutting it down.
+
+__Arguments:__  
++ token: [string] -  User authentication token. 
++ jobid: [string] – ID of the Job
++ status: [string] - The status to change this job to. 
 
 __Return Value__  
 
@@ -345,11 +411,11 @@ __Return Value__
 __Example Request__
 
 ```javascript
-POST /api/job/pause
+PUT /api/jobs/72fd24ca-e529-4b38-b70d-2ad566de7e49
 
 {
   "token": "2ldljk120o89fgh31wlk12",
-  "jobid": "3kewlk31lkt3j13tklj13",
+  "status": "paused",
 }
 ```
 
@@ -363,11 +429,10 @@ __Example Return__
 ```
 
 ### Delete<a name="job-delete"></a>
-__Resource Name:__  /job/delete 
+__Resource Name:__  DELETE /jobs/:id 
 
 Delete a job from the queue.
 
-__Methods Accepted:__ POST  
 __Arguments:__  
 
 + token: [string] -  User authentication token. 
@@ -381,14 +446,12 @@ __Return Value__
 __Example Request__
 
 ```javascript
-POST /api/job/delete
+DELETE /api/jobs/72fd24ca-e529-4b38-b70d-2ad566de7e49
 
 {
   "token": "2ldljk120o89fgh31wlk12",
-  "jobid": "3kewlk31lkt3j13tklj13",
 }
 ```
-
 
 __Example Return__  
 
@@ -661,3 +724,44 @@ __Example Return__
 }  
 ```
 
+## Queue
+### Update <a name="queue-update"></a>
+__Resource Name:__  PUT /jobs/ 
+
+Take the listing of jobs within the queue and reorder the stack or pause an individual job.
+
+__Arguments:__  
+
++ token: [string] -  User authentication token. 
++ joborder: [array] - An array, in order, of job IDs based on their priority in the queue.
+
+__Return Value__  
+
++ status: [int] - The return code for our function, see [[API-Status-Codes]].
++ message: [string] - A message based on the return code.
+
+__Example Request__
+
+```javascript
+PUT /api/jobs/
+
+{
+  "action": "reorder"
+  "token": "2ldljk120o89fgh31wlk12",
+  "joborder": [
+    "3kewlk31lkt3j13tklj13",
+    "dklj2109ut319u21rlk21",
+    "209cld1290dfglk2129d9",
+    "z0312lkj2kmj12125bew3",
+  ]
+}
+```
+
+__Example Return__  
+
+```javascript
+{  
+  "status": 200,
+  "message": "OK",
+}  
+```
