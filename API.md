@@ -562,7 +562,7 @@ __Return Value__
 __Example Request__
 
 ```javascript
-GET /api/resources/dlkj321091309g9ew2
+GET /api/resources/1116814b-7c59-4b5d-87b6-fabaa5f594d1
 
 {
   "token":"dk239e09dk12lkjfge",
@@ -622,7 +622,7 @@ __Return Value__
 __Example Request__
 
 ```javascript
-PUT /api/resources/dlk1309j1309jg3219j3
+PUT /api/resources/1116814b-7c59-4b5d-87b6-fabaa5f594d1
 
 {
   "token":"dk239e09dk12lkjfge",
@@ -658,7 +658,7 @@ __Return Value__
 __Example Request__
 
 ```javascript
-DELETE /api/resources/32l139e09gf1o9jwe1oigf31o9h
+DELETE /api/resources/1116814b-7c59-4b5d-87b6-fabaa5f594d1
 
 {
   "token":"dk239e09dk12lkjfge",
@@ -699,10 +699,10 @@ PUT /api/queue/
 {
   "token": "2ldljk120o89fgh31wlk12",
   "joborder": [
-    "3kewlk31lkt3j13tklj13",
-    "dklj2109ut319u21rlk21",
-    "209cld1290dfglk2129d9",
-    "z0312lkj2kmj12125bew3",
+    "72fd24ca-e529-4b38-b70d-2ad566de7e49",
+    "786c4f68-1b7f-46e0-b5bd-75090d78b25c",
+    "bedf31d2-25d6-4023-a2b1-9400926c6c92",
+    "baba3905-a53b-4b37-bde1-027f1fa89766",
   ]
 }
 ```
