@@ -42,8 +42,6 @@ __Resource Name:__ /login
 
 Allows the user to send a username and password and provides them with an authentication token to utilize for all further communications with the server.  
 
-__Methods Accepted:__ POST
-
 __Arguments:__  
 + username: [string]  - A username configured in the system
 + password: [string]  - The user's password  
@@ -79,7 +77,6 @@ __Resource Name:__ /logout
 
 This function allows a user to deactivate their token and log out from the system.  
 
-__Methods Accepted:__ GET  
 __Arguments:__  
 
 + token: [string] -  User authentication token. 
@@ -129,7 +126,7 @@ GET /api/tools?token=2lkj1325098ek12lg98231
 __Example Return__  
 
 ```javascript
-}
+{
   "status": 200,
   "message": "OK",
   "tools": {
@@ -177,7 +174,7 @@ GET /api/tools/63ee8045-966f-449e-9839-58e7e0586f3c?token=2lkj1325098ek12lg98231
 __Example Return__  
 
 ```javascript
-}
+{
   "status": 200,
   "message": "OK",
   "name": "John the Ripper",
@@ -280,7 +277,7 @@ GET /api/jobs?token=2lkj1325098ek12lg98231
 __Example Return__  
 
 ```javascript
-}
+{
   "status": 200,
   "message": "OK",
   "jobs": [ 
@@ -310,7 +307,7 @@ __Return Value__
 __Example Request__
 
 ```javascript
-POST /jobs
+POST /api/jobs
 
 {
   "token": "2ldljk120o89fgh31wlk12",
@@ -466,11 +463,10 @@ __Example Return__
 
 ### List <a name="resource-list"></a>
 
-__Resource Name:__  /resource/list 
+__Resource Name:__  GET /resources
 
 List all resources currently configured within the Queue
 
-__Methods Accepted:__ GET  
 __Arguments:__  
 
 + token: [string] -  User authentication token. 
@@ -487,7 +483,7 @@ __Return Value__
 __Example Request__
 
 ```javascript
-GET /resource/list?token=ld91209ugfelk212lkj2
+GET /api/resources?token=ld91209ugfelk212lkj2
 ```
 
 
@@ -497,27 +493,24 @@ __Example Return__
 {  
   "status": 200,
   "message": "OK",
-  "resources": 
-  [
-   {
-     "resourceid": "2390309g1kdlk12109ge1209u13",
-     "status": "running",
-     "tools": [
-       "Hashcat - Dictionary", 
-       "Hashcat - Brute Force",
-       "John the Ripper - Brute",
-     ],
-   }
+  "resources": [
+     {
+      "resourceid": "2390309g1kdlk12109ge1209u13",
+      "status": "running",
+     }
+     {
+      "resourceid": "2390309g1kdlk12109ge1209u13",
+      "status": "paused",
+     }
   ]
 }  
 ```
 
 ### Create <a name="resource-create"></a>
-__Resource Name:__  /resource/create 
+__Resource Name:__  POST /resources
 
 Connect a resource to the queue for use.  This works by providing the IP address of the resource that we should connect to, at which point the queue will then connect to the resource and add it to the queue. 
 
-__Methods Accepted:__ POST  
 __Arguments:__  
 
 + token: [string] -  User authentication token. 
@@ -532,7 +525,7 @@ __Return Value__
 __Example Request__
 
 ```javascript
-POST /api/resource/create
+POST /api/resources
 
 {
   "token":"dk239e09dk12lkjfge",
@@ -551,29 +544,28 @@ __Example Return__
 ```
 
 ### Read <a name="resource-read"></a>
-__Resource Name:__  /resource/read 
+__Resource Name:__  GET /resources/:id
 
 Get all information about a resource.
 
-__Methods Accepted:__ POST  
 __Arguments:__  
 
 + token: [string] -  User authentication token. 
-+ resourceid: [string] – ID of the Job
++ resourceid: [string] – ID of the resource.
  
 __Return Value__  
 
 + status: [int] - The return code for our function, see [[API-Status-Codes]].
 + message: [string] - A message based on the return code.
++ hardware: [array] - This is an array of arrays, with the first level being the hardware and the second being a set of timestamps with usage data.
 
 __Example Request__
 
 ```javascript
-POST /api/resource/read
+GET /api/resources/dlkj321091309g9ew2
 
 {
   "token":"dk239e09dk12lkjfge",
-  "resourceid":"32lkjd0912309g30190j",
 }
 ```
 
@@ -584,46 +576,43 @@ __Example Return__
   "status": 200,
   "message": "OK",
   "hardware": [
-    "gpu": [
-      {
-        "timestamp": "1424133520",
-        "usage": "0.2"
-      },
-      {
-        "timestamp": "1424144520",
-        "usage": "0.3"
-      },
-    ],
-    "cpu": [
-      {
-        "timestamp": "1424133520",
-        "usage": "0.9"
-      },
-      {
-        "timestamp": "1424144520",
-        "usage": "0.72"
-      },
-    ],
+    "gpu": {
+      "1424133520":0.2,
+      "1424144520":0.3
+    },
+    "cpu": {
+      "1424133520":0.7,
+      "1424144520":0.9.
+    },
   ],
   "tools": [
-    "Hashcat - Brute",
-    "Hashcat - Dictionary",
-    "John - Brute",
+    "63ee8045-966f-449e-9839-58e7e0586f3c": {
+      "name": "Hashcat",
+      "version": "1.3.3", 
+    }
+    "8d660ce9-f15d-40a3-a997-a4e8867cb802": {
+      "name": "John the Ripper",
+      "version": "1.7.9", 
+    }
+    "8d660ce9-f15d-328b-a997-39dl10d012ld": {
+      "name": "John the Ripper",
+      "version": "1.8.0", 
+    }
   ]
   "status": "running",
 }  
 ```
 
-### Pause <a name="resource-pause"></a>
-__Resource Name:__  /resource/pause 
+### Update <a name="resource-update"></a>
+__Resource Name:__  PUT /resources/:id
 
-Pause all jobs on the resource
+Update the status of the resource to either shut it down or pause all jobs on it.
 
-__Methods Accepted:__ POST  
 __Arguments:__  
 
 + token: [string] -  User authentication token. 
 + resourceid: [string] – ID of the Job
++ action [string] - A string representing the status that is either resume, pause or shutdown.
  
 __Return Value__  
 
@@ -633,50 +622,14 @@ __Return Value__
 __Example Request__
 
 ```javascript
-POST /api/resource/pause
+PUT /api/resources/dlk1309j1309jg3219j3
 
 {
   "token":"dk239e09dk12lkjfge",
-  "resourceid":"32lkjd0912309g30190j",
+  "action": "pause"
 }
 ```
 
-
-__Example Return__  
-
-```javascript
-{  
-  "status": 200,
-  "message": "OK",
-}  
-```
-
-### Shutdown <a name="resource-shutdown"></a>
-__Resource Name:__  /resource/shutdown 
-
-Shutdown a resource, which will result in any jobs running on that resource being stopped.  The resource will remain configured.
-
-__Methods Accepted:__ POST  
-__Arguments:__  
-
-+ token: [string] -  User authentication token. 
-+ resourceid: [string] – ID of the Job
- 
-__Return Value__  
-
-+ status: [int] - The return code for our function, see [[API-Status-Codes]].
-+ message: [string] - A message based on the return code.
-
-__Example Request__
-
-```javascript
-POST /api/resource/shutdown
-
-{
-  "token":"dk239e09dk12lkjfge",
-  "resourceid":"32lkjd0912309g30190j",
-}
-```
 
 __Example Return__  
 
@@ -688,11 +641,10 @@ __Example Return__
 ```
 
 ### Delete <a name="resource-delete"></a>
-__Resource Name:__  /resource/delete 
+__Resource Name:__  DELETE /resources/:id
 
 Completely delete a resource from our system, stopping all jobs, deleting all data, and removing everything associated with it.
 
-__Methods Accepted:__ POST  
 __Arguments:__  
 
 + token: [string] -  User authentication token. 
@@ -706,11 +658,10 @@ __Return Value__
 __Example Request__
 
 ```javascript
-POST /api/resource/delete
+DELETE /api/resources/32l139e09gf1o9jwe1oigf31o9h
 
 {
   "token":"dk239e09dk12lkjfge",
-  "resourceid":"32lkjd0912309g30190j",
 }
 
 ```
@@ -726,7 +677,7 @@ __Example Return__
 
 ## Queue
 ### Update <a name="queue-update"></a>
-__Resource Name:__  PUT /jobs/ 
+__Resource Name:__  PUT /queue/ 
 
 Take the listing of jobs within the queue and reorder the stack or pause an individual job.
 
@@ -743,10 +694,9 @@ __Return Value__
 __Example Request__
 
 ```javascript
-PUT /api/jobs/
+PUT /api/queue/
 
 {
-  "action": "reorder"
   "token": "2ldljk120o89fgh31wlk12",
   "joborder": [
     "3kewlk31lkt3j13tklj13",
