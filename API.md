@@ -419,7 +419,7 @@ Update the status of a job, pausing, resuming, or shutting it down.
 __Arguments:__  
 + token: [string] -  User authentication token. 
 + jobid: [string] – ID of the Job
-+ status: [string] - The status to change this job to. 
++ action: [string] - What should we change this job to?  Should be pause, stop, or resume
 
 __Return Value__  
 
@@ -433,7 +433,7 @@ PUT /api/jobs/72fd24ca-e529-4b38-b70d-2ad566de7e49
 
 {
   "token": "2ldljk120o89fgh31wlk12",
-  "status": "paused",
+  "action": "pause",
 }
 ```
 
