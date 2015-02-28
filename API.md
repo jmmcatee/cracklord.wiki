@@ -34,6 +34,27 @@ The API is hosted on the Queue at https://<HOST>/api and must be accessed over H
 
 For all requests, a response code and message is provided whether it is successful or failed.  For additional information, see [[API-Status-Codes]] on the specific codes returned.  
 
+## Object Status
+The various types of objects (jobs, queues, and resources) have a set of states that are used to track their status.  The following lists provide a reference for the options and what they mean.
+
+### Queue
++ Empty - The queue is running, but there is nothing in it currently.
++ Running - The queue is running and working on jobs.
++ Paused - The entire queue has been paused.
++ Exhausted - The queue finished all of the jobs in the stack.
+
+### Job
++ Created - The job is now within the queue and will be processed as soon as possible.
++ Running - The job has been assigned to a resource and is being processed right now.
++ Paused - The job was paused, however the relevant state has been saved in memory on the resource.
++ Done - The job was successfully completed.
++ Failed - There was an error and the job could not be completed.
++ Quit - The job was stopped prematurely by a user and cannot be restarted.
+
+### Resource
++ Running - The resource is accepting jobs and processing them.
++ Paused - The resource is not accepting jobs.
+
 # API Documentation
 ## Users / Credentials
 ### Login <a name="user-login"></a>
