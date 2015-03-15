@@ -606,7 +606,8 @@ __Return Value__
 
 + status: [int] - The return code for our function, see [[API-Status-Codes]].
 + message: [string] - A message based on the return code.
-+ hardware: [array] - This is an array of arrays, with the first level being the hardware and the second being a set of timestamps with usage data.
++ hardware: [array] - This is an array of the hardware values. These are arbitrary, but should be somewhat descriptive in their name.
++ tools [array] - This is a map of the tools available with the tool UUID being the key.
 
 __Example Request__
 
@@ -624,16 +625,7 @@ __Example Return__
 {  
   "status": 200,
   "message": "OK",
-  "hardware": [
-    "gpu": {
-      "1424133520":0.2,
-      "1424144520":0.3
-    },
-    "cpu": {
-      "1424133520":0.7,
-      "1424144520":0.9.
-    },
-  ],
+  "hardware": ["gpu","cpu"],
   "tools": [
     "63ee8045-966f-449e-9839-58e7e0586f3c": {
       "name": "Hashcat",
@@ -648,7 +640,7 @@ __Example Return__
       "version": "1.8.0", 
     }
   ]
-  "status": "running",
+  "resource_status": "running",
 }  
 ```
 
