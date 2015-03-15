@@ -498,7 +498,7 @@ __Return Value__
 + message: [string] - A message based on the return code.
 + resources: [array] - An array of resources that includes the following information:
   + resourceid: [string] - String ID of the resource
-  + status: [string] - Current status of the resource (enabled, disabled, shutdown, etc.)
+  + status: [string] - Current status of the resource ("running" or "paused")
   + tools: [array] - An array of strings with the name of each tool on this resource
 
 __Example Request__
@@ -518,10 +518,38 @@ __Example Return__
      {
       "resourceid": "2390309g1kdlk12109ge1209u13",
       "status": "running",
-     }
+      "tools": {
+          "63ee8045-966f-449e-9839-58e7e0586f3c": {
+              "name": "Hashcat",
+              "version": "1.3.3", 
+          },
+          "8d660ce9-f15d-40a3-a997-a4e8867cb802": {
+              "name": "John the Ripper",
+              "version": "1.7.9", 
+          },
+          "8d660ce9-f15d-328b-a997-39dl10d012ld": {
+              "name": "John the Ripper",
+              "version": "1.8.0", 
+          }
+      }
+     },
      {
       "resourceid": "2390309g1kdlk12109ge1209u13",
       "status": "paused",
+      "tools": {
+          "63ee8045-966f-449e-9839-58e7e0586f3c": {
+              "name": "Hashcat",
+              "version": "1.3.3", 
+          },
+          "8d660ce9-f15d-40a3-a997-a4e8867cb802": {
+              "name": "John the Ripper",
+              "version": "1.7.9", 
+          },
+          "8d660ce9-f15d-328b-a997-39dl10d012ld": {
+              "name": "John the Ripper",
+              "version": "1.8.0", 
+          }
+      }
      }
   ]
 }  
