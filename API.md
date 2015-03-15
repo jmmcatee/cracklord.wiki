@@ -71,6 +71,7 @@ __Return Value__
 + status: [int] - The return code for our function, see [[API-Status-Codes]].
 + message: [string] - A message based on the return code.
 + token: [string]  - Provided by server to authenticate all future system activities.   
++ role: [string] - The role the user is operating as.  Will be one of "read-only", "standard user", or "administrator"
 
 __Example Request__
 
@@ -90,6 +91,7 @@ __Example Return__
   "status": 200,
   "message": "Login successful",
   "token": "29edk1930d0129d910d91029d81",
+  "role": "administrator"
 }  
 ```
 
