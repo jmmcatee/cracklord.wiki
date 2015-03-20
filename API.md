@@ -714,24 +714,26 @@ __Example Return__
 {  
   "status": 200,
   "message": "OK",
-  "name": "GPU Cracker 1",
-  "address": "10.0.0.1",
-  "hardware": ["gpu","cpu"],
-  "tools": [
-    "63ee8045-966f-449e-9839-58e7e0586f3c": {
-      "name": "Hashcat",
-      "version": "1.3.3", 
-    }
-    "8d660ce9-f15d-40a3-a997-a4e8867cb802": {
-      "name": "John the Ripper",
-      "version": "1.7.9", 
-    }
-    "8d660ce9-f15d-328b-a997-39dl10d012ld": {
-      "name": "John the Ripper",
-      "version": "1.8.0", 
-    }
-  ]
-  "resource_status": "running",
+  "resource": {
+    "name": "GPU Cracker 1",
+    "address": "10.0.0.1",
+    "hardware": ["gpu","cpu"],
+    "tools": [
+      "63ee8045-966f-449e-9839-58e7e0586f3c": {
+        "name": "Hashcat",
+        "version": "1.3.3", 
+      }
+      "8d660ce9-f15d-40a3-a997-a4e8867cb802": {
+        "name": "John the Ripper",
+        "version": "1.7.9", 
+      }
+      "8d660ce9-f15d-328b-a997-39dl10d012ld": {
+        "name": "John the Ripper",
+        "version": "1.8.0", 
+      }
+    ]
+    "status": "running",
+  }
 }  
 ```
 
