@@ -90,8 +90,8 @@ __Example Return__
 {  
   "status": 200,
   "message": "Login successful",
-  "token": "29edk1930d0129d910d91029d81",
-  "role": "administrator"
+  "token": "fa2074ff31c20348bd6da41cd75fe3f4cd120fff6362386fb5b5dd367e08ca2f",
+  "role": "Administrator"
 }  
 ```
 
@@ -112,7 +112,7 @@ __Return Value__
 __Example Request__
 
 ```javascript
-GET /api/logout?token=3kd91209dlkjdflkj1209u
+GET /api/logout?token=fa2074ff31c20348bd6da41cd75fe3f4cd120fff6362386fb5b5dd367e08ca2f
 ```
 
 __Example Return__  
@@ -143,7 +143,7 @@ __Return Value__
 __Example Request__
 
 ```javascript
-GET /api/tools?token=2lkj1325098ek12lg98231
+GET /api/tools?token=fa2074ff31c20348bd6da41cd75fe3f4cd120fff6362386fb5b5dd367e08ca2f
 ```
 
 __Example Return__  
@@ -152,20 +152,23 @@ __Example Return__
 {
   "status": 200,
   "message": "OK",
-  "tools": {
-    "63ee8045-966f-449e-9839-58e7e0586f3c": {
-      "name": "Hashcat",
-      "version": "1.3.3", 
+  "tools": [
+    {
+      "toolid":"63ee8045-966f-449e-9839-58e7e0586f3c",
+      "name":"Hashcat",
+      "version":"1.3.3"
+    },
+    {
+      "toolid":"8d660ce9-f15d-40a3-a997-a4e8867cb802",
+      "name":"John the Ripper",
+      "version":"1.7.9"
+    },
+    {
+      "toolid":"1cee8439-7f22-457c-84b8-5a8b04414090",
+      "name":"John the Ripper",
+      "version":"1.8.0"
     }
-    "8d660ce9-f15d-40a3-a997-a4e8867cb802": {
-      "name": "John the Ripper",
-      "version": "1.7.9", 
-    }
-    "8d660ce9-f15d-328b-a997-39dl10d012ld": {
-      "name": "John the Ripper",
-      "version": "1.8.0", 
-    }
-  }
+  ]
 }
 ```
 
@@ -176,8 +179,8 @@ This will read the information about an individual tool, primarily the form that
 
 __Arguments:__  
 
-+ token: [string] -  User authentication token. 
-+ toolname: [string] - Name of the relevant tool.
++ token: [string] - User authentication token. 
++ id: [string] - UUID of the tool
 
 __Return Value__  
 
@@ -187,80 +190,73 @@ __Return Value__
 + form [array] - An associative array of data used to create the form for the tool.  See http://textalk.github.io/angular-schema-form/ for additional information on schema.
 + schema [array] - An associative array of the schema information that will be used to validate the form.  Validation also occurs on the server side, but should be included on the user side.  See http://textalk.github.io/angular-schema-form/ for additional information.
 
-
 __Example Request__
 
 ```javascript
-GET /api/tools/63ee8045-966f-449e-9839-58e7e0586f3c?token=2lkj1325098ek12lg98231
+GET /api/tools/63ee8045-966f-449e-9839-58e7e0586f3c?token=fa2074ff31c20348bd6da41cd75fe3f4cd120fff6362386fb5b5dd367e08ca2f
 ```
 
 __Example Return__  
 
 ```javascript
 {
-  "status": 200,
-  "message": "OK",
-  "name": "John the Ripper",
-  "version": "1.8.0",
-  "resources": [ 
-    "1116814b-7c59-4b5d-87b6-fabaa5f594d1",
-    "202fa763-ab6d-4cad-b29d-5fa108766760"
-  ],
-  "form": [
-    "name",
-    "algorithm",
-    "dictionary",
-    "rules",
-    {
-      "key": "hashes",
-      "type": "textarea",
-      "placeholder": "Hashes go here!"
-    }
-  ]
-  "schema": {
-    "type": "object",
-    "properties": {
-      "name": {
-        "title": "Name",
-        "type": "string"
-      },
-      "algorithm": {
-        "title": "Algorithm",
-        "type": "string",
-        "enum": [
-          "NTLM",
-          "NTLMv2",
-          "ms-cache",
-          "ms-cache v2",
-          "SQL 2005",
-          "SQL 2008",
-          "MD5"
-        ]
-      },
-      "dictionary": {
-        "title": "Dictionary",
-        "type": "string",
-        "enum": [
-          "crackstation",
-          "crackstation-human-only",
-          "m3g9tr0n",
-          "words-english"
-        ]
-      },
-      "rules": {
-        "title": "Rule File",
-        "type": "string",
-        "enum": [
-          "d3ad0ne",
-          "t0xic"
-        ]
-      },
-      "hashes": {
-        "title": "Hashes", 
-        "type": "string",
-        "description": "Note: Use the file format as required by hashcat"
+  "tool": {
+    "id":"8d660ce9-f15d-40a3-a997-a4e8867cb802",
+    "name":"John the Ripper",
+    "version":"1.7.9",
+    "form": [
+      "algorithm",
+      "dictionary",
+      "rules",
+      {
+        "key":"hashes",
+        "type":"textarea",
+        "placeholder":"Hashes go here!"
       }
-    }
+    ],
+    "schema": {
+      "type":"object",
+      "properties":{
+        "algorithm":{
+          "title":"Algorithm",
+          "type":"string",
+          "enum":[
+            "NTLM",
+            "NTLMv2",
+            "ms-cache",
+            "ms-cache v2",
+            "SQL 2005",
+            "SQL 2008",
+            "MD5"
+          ]
+        },
+        "dictionary":{
+          "title":"Dictionary",
+          "type":"string",
+          "enum":[
+            "crackstation",
+            "crackstation-human-only",
+            "m3g9tr0n",
+            "words-english"
+          ]
+        },
+        "rules":{
+          "title":"Rule File",
+          "type":"string",
+          "enum":[
+            "d3ad0ne",
+            "t0xic"
+          ]
+        },
+        "hashes":{
+          "title":"Hashes",
+          "type":"string",
+          "description":"Note: Use the file format as required by hashcat"
+        }
+      }
+    },
+    "status":200,
+    "message":"OK"
   }
 }
 ```
@@ -304,8 +300,30 @@ __Example Return__
   "status": 200,
   "message": "OK",
   "jobs": [ 
-    {"jobid":"72fd24ca-e529-4b38-b70d-2ad566de7e49","name":"The Cheerful Shark Logistics Company","status":"running","resourceid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1","owner":"emperorcow","starttime":1423978660,"crackedhashes":5,"totalhashes":800,"percentage":0.68},
-    {"jobid":"786c4f68-1b7f-46e0-b5bd-75090d78b25c","name":"The Deep Lime Builders Company","status":"paused","resourceid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1","owner":"emperorcow","starttime":1423739455,"crackedhashes":102,"totalhashes":539,"percentage":0.17},
+    {
+      "id":"72fd24ca-e529-4b38-b70d-2ad566de7e49",
+      "name":"The Cheerful Shark Logistics Company",
+      "status":"running",
+      "resourceid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1",
+      "owner":"emperorcow",
+      "starttime":1426621220,
+      "crackedhashes":5,
+      "totalhashes":800,
+      "progress":0.68,
+      "toolid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1"
+    },
+    {
+      "id":"786c4f68-1b7f-46e0-b5bd-75090d78b25c",
+      "name":"The Deep Lime Builders Company",
+      "status":"paused",
+      "resourceid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1",
+      "owner":"emperorcow",
+      "starttime":1423739455,
+      "crackedhashes":102,
+      "totalhashes":539,
+      "progress":0.17,
+      "toolid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1"
+    }
   ]
 }
 ```
@@ -334,13 +352,13 @@ POST /api/jobs
 
 {
   "token": "2ldljk120o89fgh31wlk12",
-  "tooldid": "63ee8045-966f-449e-9839-58e7e0586f3c", 
-  "name": "Example Bank",
-  "params": {
-    "rules": "d3ad0ne",
-    "dictionary": "m3g9tr0n",
-    "algorithm": "NTLMv2",
-    "hashes": "Administrator:500:6A98EB0FB88A449CBE6FABFD825BCA61:D144986C6122B1B1654BA39932465528:::\nGuest:501:A0E150C75A17008EAAD3B435B51404EE:3D2B4DFAC512B7EF6188248B8E113CB9:::\nfakeuser:1000:24500AFA4E78B1C1944E2DF489A880E4:F47E4045A58ECEBD1F544168E050B1A9:::"
+  "toolid":"8d660ce9-f15d-40a3-a997-a4e8867cb802",
+  "name":"Crack for ABC",
+  "params":{
+    "algorithm":"ms-cache",
+    "dictionary":"m3g9tr0n",
+    "rules":"t0xic",
+    "hashes":"Administrator:500:6A98EB0FB88A449CBE6FABFD825BCA61:D144986C6122B1B1654BA39932465528:::\nGuest:501:A0E150C75A17008EAAD3B435B51404EE:3D2B4DFAC512B7EF6188248B8E113CB9:::\nfakeuser:1000:24500AFA4E78B1C1944E2DF489A880E4:F47E4045A58ECEBD1F544168E050B1A9:::"
   }
 }
 ```
@@ -390,27 +408,77 @@ GET /api/jobs/eeeb309a-00db-40a2-966e-504c39f853eb?token=2lkj1325098ek12lg98231
 __Example Return__  
 
 ```javascript
-{  
-  "status": 200,
-  "message": "OK",
-  "jobid":"72fd24ca-e529-4b38-b70d-2ad566de7e49",
-  "name":"The Cheerful Shark Logistics Company",
-  "status":"running",
-  "resourceid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1",
-  "owner":"emperorcow",
-  "starttime":1423978660,
-  "cracked":5,
-  "total":800,
-  "progress":0.68,
-  "performance": {
-    "1424133520": "1000000000"
-    "1424133520": "12092152912"
-  },
-  "performancetitle": "Hashes Per Second",
-  "output": [
-    //***TODO*** CREATE EXAMPLE
-  ]
-}  
+{
+  "status":200,
+  "message":"OK",
+  "job":{
+    "id":"786c4f68-1b7f-46e0-b5bd-75090d78b25c",
+    "name":"The Deep Lime Builders Company",
+    "status":"paused",
+    "resourceid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1",
+    "owner":"emperorcow",
+    "starttime":1423739455,
+    "crackedhashes":102,
+    "totalhashes":539,
+    "progress":0.17,
+    "params":{
+      "rules":"d3ad0ne",
+      "dictionary":"m3g9tr0n",
+      "algorithm":"NTLMv2"
+    },
+    "toolid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1",
+    "performancetitle":"Hashes Per Second",
+    "performancedata":{
+      "1426540600":817520286429,
+      "1426840600":943571424640,
+      "1427140600":170408695042,
+      "1427440600":887381030944,
+      "1427740600":281011148854,
+      "1428040600":829705171956,
+      "1428340600":387598519958,
+      "1428640600":875715683354,
+      "1428940600":504016472857,
+      "1429240600":191412988977,
+      "1429540600":910057657506,
+      "1429840600":292800919333,
+      "1430140600":608991357943,
+      "1430440600":133411525899,
+      "1430740600":690580034950,
+      "1431040600":547304740030,
+      "1431340600":742755575255,
+      "1431640600":364057020833,
+      "1431940600":675835662873,
+      "1432240600":70984913208,
+      "1432540600":692616662126,
+      "1432840600":359597199587,
+      "1433140600":556924477062,
+      "1433440600":434569672536,
+      "1433740600":764635553536,
+      "1434040600":183403765827,
+      "1434340600":781993316002,
+      "1434640600":229866146520,
+      "1434940600":399912130723,
+      "1435240600":413416842757,
+      "1435540600":400435206762,
+      "1435840600":766845239145,
+      "1436140600":243617788193,
+      "1436440600":597963029446
+    },
+    "outputtitles": [
+      "Hash",
+      "Plaintext"
+    ],
+    "outputdata": [
+      ["hash0","password0"],
+      ["hash1","password1"],
+      ["hash2","password2"],
+      ["hash3","password3"],
+      ["hash4","password4"],
+      ["hash5","password5"],
+      ["hash6","password6"]
+    ]
+  }
+}
 ```
 
 ### Update <a name="job-update"></a>
@@ -435,7 +503,17 @@ PUT /api/jobs/72fd24ca-e529-4b38-b70d-2ad566de7e49
 
 {
   "token": "2ldljk120o89fgh31wlk12",
-  "action": "pause",
+  "id":"b762b17a-c324-4385-8629-a829e1bc4395",
+  "name":"Beta Gecko Films",
+  "status":"paused",
+  "resourceid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1",
+  "owner":"emperorcow",
+  "starttime":1423494683,
+  "crackedhashes":0,
+  "totalhashes":352,
+  "progress":0,
+  "toolid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1",
+  "expanded":false
 }
 ```
 
@@ -499,7 +577,9 @@ __Return Value__
 + status: [int] - The return code for our function, see [[API-Status-Codes]].
 + message: [string] - A message based on the return code.
 + resources: [array] - An array of resources that includes the following information:
-  + resourceid: [string] - String ID of the resource
+  + id: [string] - String ID of the resource
+  + name: [string] - Friendly name of the resource
+  + address: [string] - IP address or hostname of the resource
   + status: [string] - Current status of the resource ("running" or "paused")
   + tools: [array] - An array of strings with the name of each tool on this resource
 
@@ -509,7 +589,6 @@ __Example Request__
 GET /api/resources?token=ld91209ugfelk212lkj2
 ```
 
-
 __Example Return__  
 
 ```javascript
@@ -517,42 +596,46 @@ __Example Return__
   "status": 200,
   "message": "OK",
   "resources": [
-     {
+    {
       "resourceid": "2390309g1kdlk12109ge1209u13",
       "status": "running",
+      "name": "McAtee's Massive Magical Manipulator",
+      "address": "192.168.1.1",
       "tools": {
-          "63ee8045-966f-449e-9839-58e7e0586f3c": {
-              "name": "Hashcat",
-              "version": "1.3.3", 
-          },
-          "8d660ce9-f15d-40a3-a997-a4e8867cb802": {
-              "name": "John the Ripper",
-              "version": "1.7.9", 
-          },
-          "8d660ce9-f15d-328b-a997-39dl10d012ld": {
-              "name": "John the Ripper",
-              "version": "1.8.0", 
-          }
+        "63ee8045-966f-449e-9839-58e7e0586f3c": {
+          "name": "Hashcat",
+          "version": "1.3.3", 
+        },
+        "8d660ce9-f15d-40a3-a997-a4e8867cb802": {
+          "name": "John the Ripper",
+          "version": "1.7.9", 
+        },
+        "8d660ce9-f15d-328b-a997-39dl10d012ld": {
+          "name": "John the Ripper",
+          "version": "1.8.0", 
+        }
       }
-     },
-     {
+    },
+    {
       "resourceid": "2390309g1kdlk12109ge1209u13",
       "status": "paused",
+      "name": "Lucas' Lovely Logistical Loader",
+      "address": "10.0.0.1",
       "tools": {
-          "63ee8045-966f-449e-9839-58e7e0586f3c": {
-              "name": "Hashcat",
-              "version": "1.3.3", 
-          },
-          "8d660ce9-f15d-40a3-a997-a4e8867cb802": {
-              "name": "John the Ripper",
-              "version": "1.7.9", 
-          },
-          "8d660ce9-f15d-328b-a997-39dl10d012ld": {
-              "name": "John the Ripper",
-              "version": "1.8.0", 
-          }
+        "63ee8045-966f-449e-9839-58e7e0586f3c": {
+            "name": "Hashcat",
+            "version": "1.3.3", 
+        },
+        "8d660ce9-f15d-40a3-a997-a4e8867cb802": {
+          "name": "John the Ripper",
+          "version": "1.7.9", 
+        },
+        "8d660ce9-f15d-328b-a997-39dl10d012ld": {
+          "name": "John the Ripper",
+          "version": "1.8.0", 
+        }
       }
-     }
+    }
   ]
 }  
 ```
@@ -565,8 +648,9 @@ Connect a resource to the queue for use.  This works by providing the IP address
 __Arguments:__  
 
 + token: [string] -  User authentication token. 
-+ key: [string] - Connection key configured on the resource.  Note: This is only used during intitial connection, not to secure the ongoing connection.
-+ host: [string] - The IP address or hostname to connect to.
++ key: [string] - Connection key configured on the resource.  Note: This is only used during initial connection, not to secure the ongoing connection.
++ name: [string] - A friendly name for the resource.
++ address: [string] - The IP address or hostname to connect to.
 
 __Return Value__  
 
@@ -581,7 +665,8 @@ POST /api/resources
 {
   "token":"dk239e09dk12lkjfge",
   "key":"supers3cretk3y",
-  "host": "192.168.1.2",
+  "address": "192.168.1.2",
+  "name": "GPU Cracker 1",
 }
 ```
 
@@ -602,7 +687,9 @@ Get all information about a resource.
 __Arguments:__  
 
 + token: [string] -  User authentication token. 
-+ resourceid: [string] – ID of the resource.
++ id: [string] – ID of the resource.
++ name: [string] - Friendly name of the resource.
++ address: [string] - IP address or hostname of the resource.
  
 __Return Value__  
 
@@ -627,6 +714,8 @@ __Example Return__
 {  
   "status": 200,
   "message": "OK",
+  "name": "GPU Cracker 1",
+  "address": "10.0.0.1",
   "hardware": ["gpu","cpu"],
   "tools": [
     "63ee8045-966f-449e-9839-58e7e0586f3c": {
@@ -654,8 +743,8 @@ Update the status of the resource to either shut it down or pause all jobs on it
 __Arguments:__  
 
 + token: [string] -  User authentication token. 
-+ resourceid: [string] – ID of the Job
-+ action [string] - A string representing the status that is either resume, pause or shutdown.
++ id: [string] – ID of the resource
++ status [string] - A string representing the status that is either resume, pause or shutdown.
  
 __Return Value__  
 
@@ -669,7 +758,7 @@ PUT /api/resources/1116814b-7c59-4b5d-87b6-fabaa5f594d1
 
 {
   "token":"dk239e09dk12lkjfge",
-  "action": "pause"
+  "status": "paused"
 }
 ```
 
