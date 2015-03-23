@@ -480,7 +480,7 @@ __Example Return__
 ### Update <a name="job-update"></a>
 __Resource Name:__  PUT /jobs/:id 
 
-Update the status of a job, pausing, resuming, or shutting it down.
+Update the status of a job, pausing, resuming, or shutting it down. Note that only the status of the job object can be updated, although by default the entire job object will be sent, all other properties are read only.
 
 __Arguments:__  
 
@@ -499,7 +499,15 @@ PUT /api/jobs/72fd24ca-e529-4b38-b70d-2ad566de7e49
 
 {
   "id":"b762b17a-c324-4385-8629-a829e1bc4395",
+  "name":"Beta Gecko Films",
   "status":"paused",
+  "resourceid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1",
+  "owner":"emperorcow",
+  "starttime":1423494683,
+  "crackedhashes":0,
+  "totalhashes":352,
+  "progress":0,
+  "toolid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1",
 }
 ```
 
