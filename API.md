@@ -499,16 +499,7 @@ PUT /api/jobs/72fd24ca-e529-4b38-b70d-2ad566de7e49
 
 {
   "id":"b762b17a-c324-4385-8629-a829e1bc4395",
-  "name":"Beta Gecko Films",
   "status":"paused",
-  "resourceid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1",
-  "owner":"emperorcow",
-  "starttime":1423494683,
-  "crackedhashes":0,
-  "totalhashes":352,
-  "progress":0,
-  "toolid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1",
-  "expanded":false
 }
 ```
 
