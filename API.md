@@ -281,7 +281,7 @@ __Return Value__
   + status: [string] - The status of the job (running, paused, stopped, none)
   + resourceid: [string]  –  Resource the job is running on
   + owner: [string] - The username of the creator of the job
-  + starttime: [timestamp] – UNIX Timestamp for the start time of the Job
+  + starttime: [string] – String representing the start time of the Job
   + cracked: [int] – Number of hashes that have been cracked. 
   + total: [int] - Number of hashes that were submitted
   + progress: [int] – Percentage of job completion
@@ -305,7 +305,7 @@ __Example Return__
       "status":"running",
       "resourceid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1",
       "owner":"emperorcow",
-      "starttime":1426621220,
+      "starttime":"2015-03-16T16:16:40-06:00",
       "crackedhashes":5,
       "totalhashes":800,
       "progress":0.68,
@@ -317,7 +317,7 @@ __Example Return__
       "status":"paused",
       "resourceid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1",
       "owner":"emperorcow",
-      "starttime":1423739455,
+      "starttime":"2015-03-16T16:16:40-06:00",
       "crackedhashes":102,
       "totalhashes":539,
       "progress":0.17,
@@ -387,11 +387,11 @@ __Return Value__
   + status: [string] - Status of the job.  Will be one of completed, running, paused, stopped, or queued
   + resourceid: [string] - The UUID of the resource the job is running on.
   + owner: [string] - Username of the person who started this job.
-  + starttime: [timestamp] - Timestamp of when this job was startedj
+  + starttime: [string] - ISO 8601 compatible date string of when this job was started
   + cracked: [int] - How many tasks or hashes have we completed/cracked
   + total: [int] - Total number of tasks or hashes that were originally submitted.
   + progress: [int] - A number from 0 to 1 representing how far the job has completed.
-  + performance: [array] - An array of key value pairs, with the key as the timestamp of the data and the value being a piece of data showing over time performance of the tool
+  + performance: [array] - An array of key value pairs, with the key as the time of the data and the value being a piece of data showing over time performance of the tool
   + performancetitle: [string] - The title to show above the graph of performance.
   + output: [array] - An array of key/value pairs for output from the tool.  Will be different for each tool.
 
@@ -413,7 +413,7 @@ __Example Return__
     "status":"paused",
     "resourceid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1",
     "owner":"emperorcow",
-    "starttime":1423739455,
+    "starttime":"2015-02-12T05:10:55-06:00",
     "crackedhashes":102,
     "totalhashes":539,
     "progress":0.17,
@@ -425,40 +425,38 @@ __Example Return__
     "toolid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1",
     "performancetitle":"Hashes Per Second",
     "performancedata":{
-      "1426540600":817520286429,
-      "1426840600":943571424640,
-      "1427140600":170408695042,
-      "1427440600":887381030944,
-      "1427740600":281011148854,
-      "1428040600":829705171956,
-      "1428340600":387598519958,
-      "1428640600":875715683354,
-      "1428940600":504016472857,
-      "1429240600":191412988977,
-      "1429540600":910057657506,
-      "1429840600":292800919333,
-      "1430140600":608991357943,
-      "1430440600":133411525899,
-      "1430740600":690580034950,
-      "1431040600":547304740030,
-      "1431340600":742755575255,
-      "1431640600":364057020833,
-      "1431940600":675835662873,
-      "1432240600":70984913208,
-      "1432540600":692616662126,
-      "1432840600":359597199587,
-      "1433140600":556924477062,
-      "1433440600":434569672536,
-      "1433740600":764635553536,
-      "1434040600":183403765827,
-      "1434340600":781993316002,
-      "1434640600":229866146520,
-      "1434940600":399912130723,
-      "1435240600":413416842757,
-      "1435540600":400435206762,
-      "1435840600":766845239145,
-      "1436140600":243617788193,
-      "1436440600":597963029446
+      "2015-03-20T08:41:40-06:00":170408695042,
+      "2015-03-20T08:46:40-06:00":887381030944,
+      "2015-03-20T08:51:40-06:00":281011148854,
+      "2015-03-20T08:56:40-06:00":829705171956,
+      "2015-03-20T09:01:40-06:00":387598519958,
+      "2015-03-20T09:06:40-06:00":875715683354,
+      "2015-03-20T09:11:40-06:00":504016472857,
+      "2015-03-20T09:16:40-06:00":191412988977,
+      "2015-03-20T09:21:40-06:00":910057657506,
+      "2015-03-20T09:26:40-06:00":292800919333,
+      "2015-03-20T09:31:40-06:00":60899135794,
+      "2015-03-20T09:36:40-06:00":133411525899,
+      "2015-03-20T09:41:40-06:00":690580034950,
+      "2015-03-20T09:46:40-06:00":547304740030,
+      "2015-03-20T09:51:40-06:00":742755575255,
+      "2015-03-20T09:56:40-06:00":364057020833,
+      "2015-03-20T10:01:40-06:00":675835662873,
+      "2015-03-20T10:06:40-06:00":70984913208,
+      "2015-03-20T10:11:40-06:00":692616662126,
+      "2015-03-20T10:16:40-06:00":359597199587,
+      "2015-03-20T10:21:40-06:00":556924477062,
+      "2015-03-20T10:26:40-06:00":434569672536,
+      "2015-03-20T10:31:40-06:00":764635553536,
+      "2015-03-20T10:36:40-06:00":183403765827,
+      "2015-03-20T10:41:40-06:00":781993316002,
+      "2015-03-20T10:46:40-06:00":229866146520,
+      "2015-03-20T10:51:40-06:00":399912130723,
+      "2015-03-20T10:56:40-06:00":413416842757,
+      "2015-03-20T11:01:40-06:00":400435206762,
+      "2015-03-20T11:06:40-06:00":766845239145,
+      "2015-03-20T11:11:40-06:00":243617788193,
+      "2015-03-20T11:16:40-06:00":597963029446
     },
     "outputtitles": [
       "Hash",
@@ -503,7 +501,7 @@ PUT /api/jobs/72fd24ca-e529-4b38-b70d-2ad566de7e49
   "status":"paused",
   "resourceid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1",
   "owner":"emperorcow",
-  "starttime":1423494683,
+  "starttime":"2015-03-16T16:16:40-06:00",
   "crackedhashes":0,
   "totalhashes":352,
   "progress":0,
