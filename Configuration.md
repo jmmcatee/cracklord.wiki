@@ -1,24 +1,24 @@
 For both the queue server and resource server, as well as all of the tools loaded by the resource servers, individual configuration files must be created to provide the appropriate details to the daemon.  Detailed information for the queue server and resource server can be found here, for additional details on tool configuration please see the individual tool pages within the wiki. 
 
-In general, all configuration files follow a standardized convention similar to the following: 
+In general, all configuration files follow a standardized convention similar to the following:  
 `
-[Section]
-Setting=Value
-`
+[Section]  
+Setting=Value  
+` 
 There may be multiple sections within an individual configuration file or there may only be one, but the format will remain the same for each.  There will typically be many settings within each section.  
 
 # Queue Server
 The queue server configuration contains information used to manage all of the resources connected.  Additional information on each section is available below.  The following is a default configuration file for the queue server which can be used.  This file, by default, is named cracklord.ini and should be in the same directory as the server binary file.  A command line argument can be used to select a different INI file. 
 
 `
-[Authentication]
-type=INI
-adminuser=admin
-adminpass=admin
-standarduser=user
-standardpass=user
-readonlyuser=read
-readonlypass=read
+[Authentication] 
+type=INI 
+adminuser=admin 
+adminpass=admin 
+standarduser=user 
+standardpass=user 
+readonlyuser=read 
+readonlypass=read 
 `
 
 ## Authentication
@@ -29,14 +29,14 @@ INI based authentication uses three local accounts that are setup for the varyin
 
 _Note: These credentials are stored in plain-text on the file system, appropriate security measures should be taken. _
 `
-[Authentication]
-type=INI
-adminuser=admin
-adminpass=admin
-standarduser=user
-standardpass=user
-readonlyuser=read
-readonlypass=read
+[Authentication] 
+type=INI  
+adminuser=admin 
+adminpass=admin 
+standarduser=user 
+standardpass=user 
+readonlyuser=read 
+readonlypass=read 
 `
 ### Active Directory
 When type is set to ActiveDirectory, this authentication type will then be used.  There are four settings for this authentication type: 
@@ -59,8 +59,8 @@ The resource server configuration contains basic information to allow the queue 
 
 `
 [Resource]
-AuthToken=6b36b22506f630a066032796c90d6ac6c355b09daacaa62a2e9f58ca877d474d
-LogLocation=syslog
+AuthToken=6b36b22506f630a066032796c90d6ac6c355b09daacaa62a2e9f58ca877d474d 
+LogLocation=syslog 
 `
 _Note: You should change the AuthToken to something else that is secure and only yours!_
 
