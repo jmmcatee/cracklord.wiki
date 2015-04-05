@@ -41,10 +41,10 @@ readonlypass=read
 
 ### Active Directory
 When type is set to ActiveDirectory, this authentication type will then be used.  There are four settings for this authentication type: 
-* **realm**- The fully qualified DNS name of the Active Directory domain
-* **ReadOnlyGroup**- The AD group that will be given read only access to view results. 
-* **StandardGroup**- The AD group that will be given access to start jobs and view results.
-* **AdminGroup**- The AD group that will also be able to manage resources. 
+* **realm** - The fully qualified DNS name of the Active Directory domain
+* **ReadOnlyGroup** - The AD group that will be given read only access to view results. 
+* **StandardGroup** - The AD group that will be given access to start jobs and view results.
+* **AdminGroup** - The AD group that will also be able to manage resources. 
 
 ```
 [Authentication]
@@ -67,5 +67,5 @@ _Note: You should change the AuthToken to something else that is secure and only
 
 ## Resource
 There are two settings on in the resource section: 
-* **AuthToken **- A string that will be used to verify the queue should be allowed to connect to the queue.  This string is not used to encrypt communication between the resource and server (TLS is used for that), but it is used to validate the initial connection and will be requested by the GUI or API to connect to the resource. 
-* **LogLocation **- This can be either a full path to a file where logging information will be written, or it can be the string "syslog" at which point information will be written to a Linux syslog.  _This will not work on Windows, use a file instead!_  If nothing is provided, logs will be written to standard out. 
+* **AuthToken** - A string that will be used to verify the queue should be allowed to connect to the queue.  This string is not used to encrypt communication between the resource and server (TLS is used for that), but it is used to validate the initial connection and will be requested by the GUI or API to connect to the resource. 
+* **LogLocation** - This can be either a full path to a file where logging information will be written, or it can be the string "syslog" at which point information will be written to a Linux syslog.  _This will not work on Windows, use a file instead!_  If nothing is provided, logs will be written to standard out. 
