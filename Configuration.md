@@ -1,0 +1,70 @@
+For both the queue server and resource server, as well as all of the tools loaded by the resource servers, individual configuration files must be created to provide the appropriate details to the daemon.  Detailed information for the queue server and resource server can be found here, for additional details on tool configuration please see the individual tool pages within the wiki. 
+
+In general, all configuration files follow a standardized convention similar to the following: 
+`
+[Section]
+Setting=Value
+`
+There may be multiple sections within an individual configuration file or there may only be one, but the format will remain the same for each.  There will typically be many settings within each section.  
+
+# Queue Server
+The queue server configuration contains information used to manage all of the resources connected.  Additional information on each section is available below.  The following is a default configuration file for the queue server which can be used.  This file, by default, is named cracklord.ini and should be in the same directory as the server binary file.  A command line argument can be used to select a different INI file. 
+
+`
+[Authentication]
+type=INI
+adminuser=admin
+adminpass=admin
+standarduser=user
+standardpass=user
+readonlyuser=read
+readonlypass=read
+`
+
+## Authentication
+Authentication can be one of two types, INI or ActiveDirectory.  INI authentication will utilize accounts defined within the configuration file while ActiveDirectory will attempt to use LDAP authentication against a Microsoft Active Directory domain. The type of authentication is specified by the "type" setting in the file.  For information on each type of configuration see below. 
+
+### INI - Local Users
+INI based authentication uses three local accounts that are setup for the varying access levels of the server.  There are six possible settings, two for each access level that create a username and password. 
+
+_Note: These credentials are stored in plain-text on the file system, appropriate security measures should be taken. _
+`
+[Authentication]
+type=INI
+adminuser=admin
+adminpass=admin
+standarduser=user
+standardpass=user
+readonlyuser=read
+readonlypass=read
+`
+### Active Directory
+When type is set to ActiveDirectory, this authentication type will then be used.  There are four settings for this authentication type: 
+* **realm **- The fully qualified DNS name of the Active Directory domain
+* **ReadOnlyGroup **- The AD group that will be given read only access to view results. 
+* **StandardGroup **- The AD group that will be given access to start jobs and view results.
+* **AdminGroup **- The AD group that will also be able to manage resources. 
+
+`
+[Authentication]
+type=ActiveDirectory
+realm=example.domain.com
+ReadOnlyGroup="Domain Users"
+StandardGroup="Cracking Users"
+AdminGroup="Domain Admins"
+`
+
+# Resource Server
+The resource server configuration contains basic information to allow the queue server to connect.  Configuration files for each of the tools will also be contained on each individual resource server; however, they may be contained in separate files depending on the tools are written.  Individual documentation on each of those can be found with the tool information.  This file, by default, is named cracklord.ini and should be in the same directory as the server binary file.  A command line argument can be used to select a different INI file. The following is a basic INI file: 
+
+`
+[Resource]
+AuthToken=6b36b22506f630a066032796c90d6ac6c355b09daacaa62a2e9f58ca877d474d
+LogLocation=syslog
+`
+_Note: You should change the AuthToken to something else that is secure and only yours!_
+
+## Resource
+There are two settings on in the resource section: 
+* **AuthToken **- A string that will be used to verify the queue should be allowed to connect to the queue.  This string is not used to encrypt communication between the resource and server (TLS is used for that), but it is used to validate the initial connection and will be requested by the GUI or API to connect to the resource. 
+* **LogLocation **- This can be either a full path to a file where logging information will be written, or it can be the string "syslog" at which point information will be written to a Linux syslog.  _This will not work on Windows, use a file instead!_  If nothing is provided, logs will be written to standard out. 
