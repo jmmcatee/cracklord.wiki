@@ -41,10 +41,10 @@ readonlypass=read
 
 ### Active Directory
 When type is set to ActiveDirectory, this authentication type will then be used.  There are four settings for this authentication type: 
-* **realm **- The fully qualified DNS name of the Active Directory domain
-* **ReadOnlyGroup **- The AD group that will be given read only access to view results. 
-* **StandardGroup **- The AD group that will be given access to start jobs and view results.
-* **AdminGroup **- The AD group that will also be able to manage resources. 
+* **realm**- The fully qualified DNS name of the Active Directory domain
+* **ReadOnlyGroup**- The AD group that will be given read only access to view results. 
+* **StandardGroup**- The AD group that will be given access to start jobs and view results.
+* **AdminGroup**- The AD group that will also be able to manage resources. 
 
 ```
 [Authentication]
