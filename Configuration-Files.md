@@ -7,7 +7,7 @@ Setting=Value
 ```
 There may be multiple sections within an individual configuration file or there may only be one, but the format will remain the same for each.  There will typically be many settings within each section.  
 
-# Queue Server
+# Queue Server <a name="queue"></a>
 The queue server configuration contains information used to manage all of the resources connected.  Additional information on each section is available below.  The following is a default configuration file for the queue server which can be used.  This file, by default, is named cracklord.ini and should be in the same directory as the server binary file.  A command line argument can be used to select a different INI file. 
 
 ```
@@ -21,7 +21,7 @@ readonlyuser=read
 readonlypass=read 
 ```
 
-## Authentication
+## Authentication <a name="queue-auth"></a>
 Authentication can be one of two types, INI or ActiveDirectory.  INI authentication will utilize accounts defined within the configuration file while ActiveDirectory will attempt to use LDAP authentication against a Microsoft Active Directory domain. The type of authentication is specified by the "type" setting in the file.  For information on each type of configuration see below. 
 
 ### INI - Local Users
@@ -55,7 +55,7 @@ StandardGroup="Cracking Users"
 AdminGroup="Domain Admins"
 ```
 
-# Resource Server
+# Resource Server <a name="resource"></a>
 The resource server configuration contains basic information to allow the queue server to connect.  Configuration files for each of the tools will also be contained on each individual resource server; however, they may be contained in separate files depending on the tools are written.  Individual documentation on each of those can be found with the tool information.  This file, by default, is named cracklord.ini and should be in the same directory as the server binary file.  A command line argument can be used to select a different INI file. The following is a basic INI file: 
 
 ```
