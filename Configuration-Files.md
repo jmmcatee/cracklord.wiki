@@ -11,6 +11,10 @@ There may be multiple sections within an individual configuration file or there 
 The queue server configuration contains information used to manage all of the resources connected.  Additional information on each section is available below.  The following is a default configuration file for the queue server which can be used.  This file, by default, is named cracklord.ini and should be in the same directory as the server binary file.  A command line argument can be used to select a different INI file. 
 
 ```
+[General]
+LogFile=./queueserver.log
+LogLeve=Info
+
 [Authentication] 
 type=INI 
 adminuser=admin 
@@ -20,7 +24,10 @@ standardpass=user
 readonlyuser=read 
 readonlypass=read 
 ```
-
+## General <a name="queue-general"></a>
+The general section includes basic information for the queue server, at this time mostly just how logging will work and at what level.  The following settings are available in the general section for the queue server: 
+* **LogFile** - This can be either a full path to a file where logging information will be written.  If nothing is provided, logs will still be written to the console (stdout) 
+* **LogLevel** - Should be one of Debug, Info, Warn, Error, Fatal, or Panic.  Will define what level of messages are printed to the log file. 
 ## Authentication <a name="queue-auth"></a>
 Authentication can be one of two types, INI or ActiveDirectory.  INI authentication will utilize accounts defined within the configuration file while ActiveDirectory will attempt to use LDAP authentication against a Microsoft Active Directory domain. The type of authentication is specified by the "type" setting in the file.  For information on each type of configuration see below. 
 
@@ -69,5 +76,5 @@ _Note: You should change the AuthToken to something else that is secure and only
 ## Resource
 There are two settings on in the resource section: 
 * **AuthToken** - A string that will be used to verify the queue should be allowed to connect to the queue.  This string is not used to encrypt communication between the resource and server (TLS is used for that), but it is used to validate the initial connection and will be requested by the GUI or API to connect to the resource. 
-* **LogFile** - This can be either a full path to a file where logging information will be written, or it can be the string "syslog" at which point information will be written to a Linux syslog.  _This will not work on Windows, use a file instead!_  If nothing is provided, logs will be written to standard out. 
+* **LogFile** - This can be either a full path to a file where logging information will be written. If nothing is provided, logs will still be written to the console (stdout)
 * **LogLevel** - Should be one of Debug, Info, Warn, Error, Fatal, or Panic.  Will define what level of messages are printed to the log file.  
