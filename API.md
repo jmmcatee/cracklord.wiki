@@ -281,7 +281,7 @@ __Return Value__
   + status: [string] - The status of the job (running, paused, stopped, none)
   + resourceid: [string]  –  Resource the job is running on
   + owner: [string] - The username of the creator of the job
-  + starttime: [string] – String representing the start time of the Job
+  + etc: [string] – estimated time remaining
   + cracked: [int] – Number of hashes that have been cracked. 
   + total: [int] - Number of hashes that were submitted
   + progress: [int] – Percentage of job completion
@@ -305,7 +305,7 @@ __Example Return__
       "status":"running",
       "resourceid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1",
       "owner":"emperorcow",
-      "starttime":"2015-03-16T16:16:40-06:00",
+      "etc":"3 hours, 15 minutes",
       "crackedhashes":5,
       "totalhashes":800,
       "progress":0.68,
@@ -317,7 +317,7 @@ __Example Return__
       "status":"paused",
       "resourceid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1",
       "owner":"emperorcow",
-      "starttime":"2015-03-16T16:16:40-06:00",
+      "etc":"16 minutes",
       "crackedhashes":102,
       "totalhashes":539,
       "progress":0.17,
@@ -387,7 +387,7 @@ __Return Value__
   + status: [string] - Status of the job.  Will be one of completed, running, paused, stopped, or queued
   + resourceid: [string] - The UUID of the resource the job is running on.
   + owner: [string] - Username of the person who started this job.
-  + starttime: [string] - ISO 8601 compatible date string of when this job was started
+  + etc: [string] - String representing the time the job has left to run
   + cracked: [int] - How many tasks or hashes have we completed/cracked
   + total: [int] - Total number of tasks or hashes that were originally submitted.
   + progress: [int] - A number from 0 to 1 representing how far the job has completed.
@@ -413,7 +413,7 @@ __Example Return__
     "status":"paused",
     "resourceid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1",
     "owner":"emperorcow",
-    "starttime":"2015-02-12T05:10:55-06:00",
+    "etc":"3 hours and 15 minutes",
     "crackedhashes":102,
     "totalhashes":539,
     "progress":0.17,
@@ -501,7 +501,7 @@ PUT /api/jobs/72fd24ca-e529-4b38-b70d-2ad566de7e49
   "status":"paused",
   "resourceid":"1116814b-7c59-4b5d-87b6-fabaa5f594d1",
   "owner":"emperorcow",
-  "starttime":"2015-03-16T16:16:40-06:00",
+  "etc":"3 hours and 15 minutes",
   "crackedhashes":0,
   "totalhashes":352,
   "progress":0,
