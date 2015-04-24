@@ -28,6 +28,9 @@ readonlypass=read
 The general section includes basic information for the queue server, at this time mostly just how logging will work and at what level.  The following settings are available in the general section for the queue server: 
 * **LogFile** - This can be either a full path to a file where logging information will be written.  If nothing is provided, logs will still be written to the console (stdout) 
 * **LogLevel** - Should be one of Debug, Info, Warn, Error, Fatal, or Panic.  Will define what level of messages are printed to the log file. 
+* **StateFile** - Full path to a file that will be used to store data in the event the queue server fails or quits.  Note: This may contain sensitive data so secure it properly!  If not set, no state file will be maintained.
+* **UpdateTime** - The amount of time between each queue update.  Lower will use more resources, but provide more updated information. If not set, this will default to 30 seconds between updates.
+* **ResourceTimeout** - In the event we are not able to connect to a resource, how long should we wait until we time out and call it disconnected.  If not set, this will default to 5 seconds.
 
 ## Authentication <a name="queue-auth"></a>
 Authentication can be one of two types, INI or ActiveDirectory.  INI authentication will utilize accounts defined within the configuration file while ActiveDirectory will attempt to use LDAP authentication against a Microsoft Active Directory domain. The type of authentication is specified by the "type" setting in the file.  For information on each type of configuration see below. 
