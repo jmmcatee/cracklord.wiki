@@ -54,6 +54,7 @@ The various types of objects (jobs, queues, and resources) have a set of states 
 ### Resource
 + Running - The resource is accepting jobs and processing them.
 + Paused - The resource is not accepting jobs.
++ Quit - The resource is disconnected and is listed for informational purposes.
 
 ## Authentication
 For all API calls (except login), an authentication token must be submitted with the call.  This token will be provided as a response upon successful login.  The server will then expect the token to be provided within an HTTP header named AuthorizationToken.  
