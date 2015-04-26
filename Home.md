@@ -2,14 +2,14 @@ Welcome to the cracklord wiki!  We're trying to build up our documentation (and 
 
 For Administrators
 We're glad that you're interested in using CrackLord!  We've put together a couple of pages that should hopefully help get you started, but if there's any questions you have, or any new documentation you'd like to see, please let us know!
-* [Getting Started]
-* [Configuration Files]
-* [Tool Plugins]
-** [oclHashcat Dictionary](tools-hashcatdict)
+* [Getting Started](Getting-Started)
+* [Configuration Files](Configuration-Files)
+* [Tool Plugins](Tools)
+  * [oclHashcat Dictionary](tools-hashcatdict)
 
 For Developers: 
 We're excited you'd like to help!  Please feel free to submit an issue and talk with us there if you have any issues, or hit any of the contributors up on our accounts.  
-* [Getting Started (Dev)](Getting Started for Devs)
+* [Getting Started (Dev)](Getting-Started-Devs)
 * [JSON API Overview](API)
-* [Internal Map](Internal Interface Map)
-* [Getting Started Writing A Plugin](Writing A Plugin)
+* [Internal Map](Internal-Interface-Map)
+* [Getting Started Writing A Plugin](Writing-A-Plugin)
