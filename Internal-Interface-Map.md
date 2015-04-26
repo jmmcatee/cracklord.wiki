@@ -2,3 +2,5 @@ To aid in understanding our code we have tried to document the relationships bet
    
 ### Internals Diagram
 ![Internals Diagram](http://jmmcatee.github.io/cracklord/img/internals-diagram.png)
+
+*Note: You can get the source image [here](http://jmmcatee.github.io/cracklord/img/internals-diagram.png) for a bigger view.*
