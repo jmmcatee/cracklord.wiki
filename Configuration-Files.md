@@ -72,8 +72,11 @@ The resource server configuration contains basic information to allow the queue 
 ```
 [General]
 AuthToken=6b36b22506f630a066032796c90d6ac6c355b09daacaa62a2e9f58ca877d474d 
-LogLocation=./resourceserver.log
-LogLevel=Warn
+LogFile=./resourceserver.log
+LogLevel=Info
+
+[Plugins]
+hashcatdict=./hashcatdict.ini
 ```
 _Note: You should change the AuthToken to something else that is secure and only yours!_
 
@@ -82,3 +85,6 @@ There are two settings on in the resource section:
 * **AuthToken** - A string that will be used to verify the queue should be allowed to connect to the queue.  This string is not used to encrypt communication between the resource and server (TLS is used for that), but it is used to validate the initial connection and will be requested by the GUI or API to connect to the resource. 
 * **LogFile** - This can be either a full path to a file where logging information will be written. If nothing is provided, logs will still be written to the console (stdout)
 * **LogLevel** - Should be one of Debug, Info, Warn, Error, Fatal, or Panic.  Will define what level of messages are printed to the log file.  
+
+## Plugins
+This configuration section includes a listing of all plugins and the file used to hold the local configuration of that plugin.  This is in the format of <PLUGIN NAME>=<PLUGIN CONFIG FILE LOCATION". For example, if the hashcatdict plugin configuration is in the same directory as the resourceserver.ini then you would use a line similar to hashcatdict=./hashcatdict.ini.  
