@@ -5,7 +5,7 @@ We're glad that you're interested in using CrackLord!  We've put together a coup
 * [Getting Started](Getting-Started)
 * [Configuration Files](Configuration-Files)
 * [Tool Plugins](Tools)
-  * [oclHashcat Dictionary](tools-hashcatdict)
+  * [oclHashcat Dictionary](Tools:-oclHashcat-Dictionary)
 
 ### For Developers: 
 We're excited you'd like to help!  Please feel free to submit an issue and talk with us there if you have any issues, or hit any of the contributors up on our accounts.  
