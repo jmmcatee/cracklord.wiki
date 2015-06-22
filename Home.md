@@ -2,7 +2,8 @@ Welcome to the cracklord wiki!  We're trying to build up our documentation (and 
 
 ### For Administrators
 We're glad that you're interested in using CrackLord!  We've put together a couple of pages that should hopefully help get you started, but if there's any questions you have, or any new documentation you'd like to see, please let us know!
-* [Getting Started](Getting-Started)
+* [Getting Started](http://jmmcatee.github.io/cracklord#install)
+* [Resource Certificates](Creating-Resource-Certificates)
 * [Configuration Files](Configuration-Files)
 * [Tool Plugins](Tools)
   * [oclHashcat Dictionary](oclHashcat-Dictionary)
