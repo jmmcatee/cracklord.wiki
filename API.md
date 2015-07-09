@@ -8,6 +8,9 @@ The following documentation exists to provide documentation for the RESTful API 
 * Tools
   * [List](#tool-list)
   * [Read](#tool-read)
+* Resource Managers
+  * [List](#resourcemanager-list)
+  * [Read](#resourcemanager-read)
 * Jobs
   * [List](#job-list)
   * [Create](#job-create)
@@ -174,7 +177,7 @@ __Example Return__
 }
 ```
 
-### Read <a name="tool-list"></a>
+### Read <a name="tool-read"></a>
 __Resource Name:__ GET /tools/:id
 
 This will read the information about an individual tool, primarily the form that will be used to create a job using the tool.
@@ -259,6 +262,107 @@ __Example Return__
     "status":200,
     "message":"OK"
   }
+}
+```
+
+## Resource Managers
+### List <a name="resourcemanager-list"></a>
+__Resource Name:__ GET /resourcemanager/
+
+This will return a list of all resource managers currently configured in the queue.
+
+__Arguments:__  
+
+
+__Return Value__  
+
++ status: [int] - The return code for our function, see [[API-Status-Codes]].
++ message: [string] - A message based on the return code.
++ resourcemanagers: [array] - The returned value is an array of the names and IDs for all managers.
+
+__Example Request__
+
+```javascript
+GET /api/resourcemanager
+```
+
+__Example Return__  
+
+```javascript
+{
+  "status": 200,
+  "message": "OK",
+  "resourcemanagers": [
+    {
+      "id":"physical",
+      "name":"Physical",
+    },
+    {
+      "id":"cloud-aws",
+      "name":"Amazon Web Services",
+    },
+  ]
+}
+```
+
+### Read <a name="resourcemanager-read"></a>
+__Resource Name:__ GET /resourcemanager/:id
+
+This will read the information about an individual manager, primarily the form that will be used to connect a resource.
+
+__Arguments:__  
+
++ id: [string] - System name of the resource manager
+
+__Return Value__  
+
++ status: [int] - The return code for our function, see [[API-Status-Codes]].
++ message: [string] - A message based on the return code.
++ id: [string] - The system name of the resource manager.
++ name: [string] - The display name of the resource manager.
++ description: [string] - A description of the resource manager. 
++ resources: [array] - Array of strings containing the IDs of resources managed by this resource manager.
++ form [array] - An associative array of data used to create the form for connecting resources.  See http://textalk.github.io/angular-schema-form/ for additional information on schema.
++ schema [array] - An associative array of the schema information that will be used to validate the form.  Validation also occurs on the server side, but should be included on the user side.  See http://textalk.github.io/angular-schema-form/ for additional information.
+
+__Example Request__
+
+```javascript
+GET /api/tools/63ee8045-966f-449e-9839-58e7e0586f3c
+```
+
+__Example Return__  
+
+```javascript
+{
+  "id":"physical",
+  "name":"Physical",
+  "description":"Manages all resources that will be connected manually, does not include any automatic removal or updates.",
+  "resources": [
+    "ec978274-6984-4fc2-a21a-dffc6cba2930",
+    "07625054-0885-45c0-a7e1-6f8b5afbddf3",
+    "d12858d1-abde-4b11-b9cf-e2321f556888",
+    "bced54c0-58cb-4161-9045-7e517475ac89",
+    "5243c6ed-7259-4c75-8e4f-e87f425a2f33"
+  ],
+  "form": [
+    "address"
+  ],
+  "schema": {
+    "type": "object",
+    "title": "Comment",
+    "properties": {
+      "address": {
+        "title": "Address",
+        "type": "string"
+      }
+    },
+    "required": [
+      "address"
+    ]
+  },
+  "status":200,
+  "message":"OK"
 }
 ```
 
@@ -568,6 +672,8 @@ __Return Value__
   + id: [string] - String ID of the resource
   + name: [string] - Friendly name of the resource
   + address: [string] - IP address or hostname of the resource
+  + params: [object] - A dictionary of all parameters as set by the resource manager
+  + manager: [string] - The ID of the resource manager that runs this resource
   + status: [string] - Current status of the resource ("running" or "paused")
   + tools: [array] - An array of strings with the name of each tool on this resource
 
@@ -588,7 +694,9 @@ __Example Return__
       "id": "2390309g1kdlk12109ge1209u13",
       "status": "running",
       "name": "McAtee's Massive Magical Manipulator",
+      "params": {},      
       "address": "192.168.1.1",
+      "manager": "physical",
       "tools": [
         {
           "id":"63ee8045-966f-449e-9839-58e7e0586f3c",
@@ -611,7 +719,9 @@ __Example Return__
       "id": "2390309g1kdlk12109ge1209u13",
       "status": "paused",
       "name": "Lucas' Lovely Logistical Loader",
+      "params": {},
       "address": "10.0.0.1",
+      "manager": "physical",
       "tools": [
         {
           "id":"63ee8045-966f-449e-9839-58e7e0586f3c",
@@ -644,6 +754,7 @@ __Arguments:__
 + key: [string] - Connection key configured on the resource.  Note: This is only used during initial connection, not to secure the ongoing connection.
 + name: [string] - A friendly name for the resource.
 + address: [string] - The IP address or hostname to connect to.
++ params: [string] - JSON of parameters from new job form
 
 __Return Value__  
 
@@ -659,6 +770,8 @@ POST /api/resources
   "key":"supers3cretk3y",
   "address": "192.168.1.2",
   "name": "GPU Cracker 1",
+  "manager": "physical",
+  "params":{}
 }
 ```
 
@@ -685,10 +798,13 @@ __Return Value__
 + status: [int] - The return code for our function, see [[API-Status-Codes]].
 + message: [string] - A message based on the return code.
 + resource: [object] - An object representing the data from the resource: 
-  + name: [string] - Friendly name of the resource.
-  + address: [string] - IP address or DNS name of the resource
-  + tools: [array] - An array of objects containing the tools currently configured on the resource: 
-    + 
+  + id: [string] - String ID of the resource
+  + name: [string] - Friendly name of the resource
+  + address: [string] - IP address or hostname of the resource
+  + params: [object] - A dictionary of all parameters as set by the resource manager
+  + manager: [string] - The ID of the resource manager that runs this resource
+  + status: [string] - Current status of the resource ("running" or "paused")
+  + tools: [array] - An array of strings with the name of each tool on this resource
 
 __Example Request__
 
@@ -706,6 +822,8 @@ __Example Return__
   "resource": {
     "name": "GPU Cracker 1",
     "address": "10.0.0.1",
+    "params": {},      
+    "manager": "physical",    
     "tools": [
       {
         "id":"63ee8045-966f-449e-9839-58e7e0586f3c",
@@ -729,12 +847,13 @@ __Example Return__
 ```
 
 ### Update <a name="resource-update"></a>
-__Resource Name:__  PUT /resources/:id
+__Resource Name:__  PUT /resources/:manager/:id
 
 Update the status of the resource to either shut it down or pause all jobs on it.
 
 __Arguments:__  
 
++ manager: [string] - The ID of the manager the job is currently running under.
 + id: [string] – ID of the resource
 + status [string] - A string representing the status that is either resume, pause or shutdown.
  
@@ -764,12 +883,13 @@ __Example Return__
 ```
 
 ### Delete <a name="resource-delete"></a>
-__Resource Name:__  DELETE /resources/:id
+__Resource Name:__  DELETE /resources/:manager/:id
 
 Completely delete a resource from our system, stopping all jobs, deleting all data, and removing everything associated with it.
 
 __Arguments:__  
 
++ manager: [string] - The ID of the manager the job is currently running under.
 + id: [string] – ID of the Job
  
 __Return Value__  
