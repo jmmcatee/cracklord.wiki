@@ -786,13 +786,12 @@ __Example Return__
 ```
 
 ### Read <a name="resource-read"></a>
-__Resource Name:__  GET /resources/:manager/:id
+__Resource Name:__  GET /resources/:id
 
 Get all information about a resource.
 
 __Arguments:__  
 
-+ manager: [string] - The ID of the manager the job is currently running under.
 + id: [string] – ID of the resource.
  
 __Return Value__  
@@ -849,13 +848,12 @@ __Example Return__
 ```
 
 ### Update <a name="resource-update"></a>
-__Resource Name:__  PUT /resources/:manager/:id
+__Resource Name:__  PUT /resources/:id
 
 Update the status of the resource to either shut it down or pause all jobs on it.
 
 __Arguments:__  
 
-+ manager: [string] - The ID of the manager the job is currently running under.
 + id: [string] – ID of the resource
 + status [string] - A string representing the status that is either resume, pause or shutdown.
  
@@ -885,13 +883,12 @@ __Example Return__
 ```
 
 ### Delete <a name="resource-delete"></a>
-__Resource Name:__  DELETE /resources/:manager/:id
+__Resource Name:__  DELETE /resources/:id
 
 Completely delete a resource from our system, stopping all jobs, deleting all data, and removing everything associated with it.
 
 __Arguments:__  
 
-+ manager: [string] - The ID of the manager the job is currently running under.
 + id: [string] – ID of the Job
  
 __Return Value__  
