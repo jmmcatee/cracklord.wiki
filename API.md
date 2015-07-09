@@ -28,8 +28,9 @@ The following documentation exists to provide documentation for the RESTful API 
 
 ## Terminology
 - Resource – Individual servers / systems running that control tools and resources for the Queue Manager. 
+- Resource Manager - A plugin running on the queue server that manages a set of resources.  For example, there is a physical manager that handles connections to all manually defined resources.  Resource managers only handle adding and removing resources.  Once added, the resource is added to the queue to be used for jobs. 
 - Tool – An external command or internal process that uses a specific type of resource, takes in a group of arguments and hashes, and attempts to crack these hashes. 
-- Queue – The master queue that all jobs: running, paused, and stopped are kept in.  This is the master controller for the entire envrionment.
+- Queue – The master queue that all jobs: running, paused, and stopped are kept in.  This is the master controller for the entire environment.
 - Job – An individual job within the queue that is passed to individual Resource Clients 
 
 ## Notes
