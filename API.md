@@ -786,12 +786,13 @@ __Example Return__
 ```
 
 ### Read <a name="resource-read"></a>
-__Resource Name:__  GET /resources/:id
+__Resource Name:__  GET /resources/:manager/:id
 
 Get all information about a resource.
 
 __Arguments:__  
 
++ manager: [string] - The ID of the manager the job is currently running under.
 + id: [string] – ID of the resource.
  
 __Return Value__  
