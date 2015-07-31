@@ -8,10 +8,16 @@ Setting=Value
 There may be multiple sections within an individual configuration file or there may only be one, but the format will remain the same for each.  There will typically be many settings within each section.  
 
 # Queue Server <a name="queue"></a>
-The queue server configuration contains information used to manage all of the resources connected.  Additional information on each section is available below. This file, by default, is named queued.ini and should be in the same directory as the server binary file.  A command line argument can be used to select a different INI file. You can find a default queue server configuration file [here](../../conf/queued.ini).
+The queue server configuration contains information used to manage all of the resources connected.  Additional information on each section is available below. 
 
 ## General <a name="queue-general"></a>
 The general section includes basic information for the queue server, at this time mostly just how logging will work and at what level.  The following settings are available in the general section for the queue server: 
+* **WebRoot** - The path to where the web server should look for files to serve to the user.  By default, this should contain the web GUI included here on GitHub, but could include anything you would like served to the end user.
+* **CACertFile** - The full path to the public key of the CA used to sign queue and resource files. If using the install packages (deb), a CA, cert, and key were created automatically and has been set in the default config file. 
+* **CertFile** - The full path to the public certificate that has been configured to the queue. 
+* **KeyFile** - The full path to the private key for the queue
+* **BindIP** - The IP address where the queue server should listen for web and API connections.  Defaults to 0.0.0.0
+* **BindPort** - The port where the queue server should listen for web and API requests.  Defalts to 443
 * **LogFile** - This can be either a full path to a file where logging information will be written.  If nothing is provided, logs will still be written to the console (stdout) 
 * **LogLevel** - Should be one of Debug, Info, Warn, Error, Fatal, or Panic.  Will define what level of messages are printed to the log file. 
 * **StateFile** - Full path to a file that will be used to store data in the event the queue server fails or quits.  Note: This may contain sensitive data so secure it properly!  If not set, no state file will be maintained.
@@ -52,14 +58,19 @@ StandardGroup="Cracking Users"
 AdminGroup="Domain Admins"
 ```
 
-# Resource Server <a name="resource"></a>
-The resource server configuration contains basic information to allow the queue server to connect.  Configuration files for each of the tools will also be contained on each individual resource server; however, they may be contained in separate files depending on how the tools are written.  Individual documentation on each of those can be found with the tool information.  This file, by default, is named resourceserver.ini and should be in the same directory as the server binary file.  A command line argument can be used to select a different INI file. You can find a default queue server configuration file at [here](../../conf/resourced.ini).
+## Resource Managers
+The queue server uses resource managers to manage the connections between queue and resources.  By default, the direct connect manager is always enabled.  Check the other configuration files for directives specific to those managers.  This is in the format of <MANAGER NAME>=<CONFIG FILE LOCATION". 
 
-_Note: You should change the AuthToken to something else that is secure and only yours!_
+# Resource Server <a name="resource"></a>
+The resource server configuration contains basic information to allow the queue server to connect.  Configuration files for each of the tools will also be contained on each individual resource server; however, they may be contained in separate files depending on how the tools are written.  Individual documentation on each of those can be found with the tool information.  
 
 ## Resource
 There are two settings on in the resource section: 
-* **AuthToken** - A string that will be used to verify the queue should be allowed to connect to the queue.  This string is not used to encrypt communication between the resource and server (TLS is used for that), but it is used to validate the initial connection and will be requested by the GUI or API to connect to the resource. 
+* **CACertFile** - The full path to the public key of the CA used to sign queue and resource files. If using the install packages (deb), a CA, cert, and key were created automatically and has been set in the default config file. 
+* **CertFile** - The full path to the public certificate that has been configured to the queue. 
+* **KeyFile** - The full path to the private key for the queue
+* **BindIP** - The IP address where the queue server should listen for web and API connections.  Defaults to 0.0.0.0.
+* **BindPort** - The port where the queue server should listen for web and API requests.  Defalts to 9443.
 * **LogFile** - This can be either a full path to a file where logging information will be written. If nothing is provided, logs will still be written to the console (stdout)
 * **LogLevel** - Should be one of Debug, Info, Warn, Error, Fatal, or Panic.  Will define what level of messages are printed to the log file.  
 
