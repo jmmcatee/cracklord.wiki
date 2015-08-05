@@ -1,4 +1,4 @@
-*This page assumes you installed the Queue Server via the provided .deb files. If that is not the case, please go to [Creating Certificate Authentication from Scratch with OpenSSL](Creating-Certificate-Authentication-From-Scratch-(OpenSSL\)) for how to generate the CA and Queue Server key and certificates.* 
+*This page assumes you installed the Queue Server via the provided .deb files. If that is not the case, please go to [Creating Certificate Authentication from Scratch with OpenSSL](Creating-Certificate-Authentication-From-Scratch-OpenSSL) for how to generate the CA and Queue Server key and certificates.* 
 
 ##Generating a Resource Key
 The first step is to generate a private key for use by the resource. This can be accomplished with OpenSSL via the following command.
