@@ -125,12 +125,14 @@ The next step is generating the SSL/TLS certificates to allow for the web API en
 and the Queued/Resourced RPC connection. Execute the following OpenSSL commands as root or under sudo.
 
 Generate RESOURCED Key, Request, & Certificate
-		openssl genrsa -out /etc/cracklord/ssl/resourced.key 4096
-		openssl req -new -key /etc/cracklord/ssl/resourced.key -out /etc/cracklord/ssl/resourced.csr -config /etc/cracklord/ssl/cracklord_resourced_ssl.conf -batch
-		openssl x509 -req -in /etc/cracklord/ssl/resourced.csr -CA /etc/cracklord/ssl/cracklord_ca.pem -CAkey /etc/cracklord/ssl/cracklord_ca.key -CAcreateserial -out /etc/cracklord/ssl/resourced.crt -days 500
+
+    openssl genrsa -out /etc/cracklord/ssl/resourced.key 4096
+    openssl req -new -key /etc/cracklord/ssl/resourced.key -out /etc/cracklord/ssl/resourced.csr -config /etc/cracklord/ssl/cracklord_resourced_ssl.conf -batch
+    openssl x509 -req -in /etc/cracklord/ssl/resourced.csr -CA /etc/cracklord/ssl/cracklord_ca.pem -CAkey /etc/cracklord/ssl/cracklord_ca.key -CAcreateserial -out /etc/cracklord/ssl/resourced.crt -days 500
 
 Remove requests and config files
-	rm -r /etc/cracklord/ssl/*.csr
+
+    rm -r /etc/cracklord/ssl/*.csr
 
 ### /etc/cracklord/resourced.conf
 Change any of the specified options to the folder you might have chosen. If you used the locations in
