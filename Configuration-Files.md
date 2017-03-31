@@ -76,3 +76,30 @@ There are two settings on in the resource section:
 
 ## Plugins
 This configuration section includes a listing of all plugins and the file used to hold the local configuration of that plugin.  This is in the format of <PLUGIN NAME>=<PLUGIN CONFIG FILE LOCATION". For example, if the hashcatdict plugin configuration is in the same directory as the resourceserver.ini then you would use a line similar to hashcatdict=./hashcatdict.ini.  
+
+## Hooks
+The queue server has the ability to post data to web hooks that are configured in the Queue daemon configuration file.  Additional information on the hooks themselves can be found [here](Hook-Configurations).  The hooks themselves fall under a broad section, with each hook falling under a sub-heading for each look. 
+
+*Note: Some of the hooks may send sensitive information, including hashes and cracked passwords.  Only configure targets that you trust*
+
+The following values are used to configure hooks overall: 
+* **scripttimeout** - After the specific number of seconds, any local JavaScript hooks will be stopped to limit system resource utilization.
+
+Each individual hook is configured under a sub-heading that includes either a URL or local JavaScript file that will be executed upon that hook.  Each hook can then be enabled or disabled using a boolean value after each item, as an example see below.  
+```
+[Hooks.JobEnd]
+http://example.com/job/done=true
+/etc/cracklord/hooks/jobend.js=true
+
+[Hooks.JobCreate]
+http://example.com/job/create=true
+
+[Hooks.JobStart]
+http://example.com/job/start=true
+
+[Hooks.ResourceConnect]
+http://example.com/resource/create=true
+
+[Hooks.QueueReorder]
+http://example.com/queue/change=true
+```
