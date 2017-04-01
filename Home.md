@@ -5,6 +5,9 @@ We're glad that you're interested in using CrackLord!  We've put together a coup
 * [Getting Started](http://jmmcatee.github.io/cracklord#install)
 * [Resource Certificates](Creating-Resource-Certificates)
 * [Configuration Files](Configuration-Files)
+* [Resource Managers](Resource-Managers)
+  * [Direct Connect](ResourceManager-DirectConnect)
+  * [Amazon Web Services](ResourceManager-AWS)
 * [Tool Plugins](Tools)
   * [oclHashcat Dictionary](oclHashcat-Dictionary)
 
